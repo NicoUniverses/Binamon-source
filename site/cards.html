@@ -214,7 +214,7 @@ async function loadTypes(){
     let res=[];for(let i=0;i<reqs.length;i+=25){const j=await rpc(reqs.slice(i,i+25));res=res.concat(j)}
     res.sort((a,b)=>a.id-b.id);
     const seen=new Map();
-    res.forEach(r=>{if(!r.result)return;const x=decType(r.result);const k=x.hash;if(!seen.has(k))seen.set(k,Object.assign(x,{idx:r.id}))});
+    res.forEach(r=>{if(!r.result)return;const x=decType(r.result);const k=x.name+"|"+x.hash;if(!seen.has(k))seen.set(k,Object.assign(x,{idx:r.id}))});
     box.innerHTML='';
     [...seen.values()].forEach(x=>{const b=document.createElement('button');b.innerHTML=`<b>${x.name}</b><small>${t('type')} ${x.idx} · ${t('class')} ${x.class}</small>`;
       b.onclick=()=>{$('stage').hidden=false;const nft=$('nft');nft.style.setProperty('--c1','#ebab00');nft.style.setProperty('--c2','#b36b05');
