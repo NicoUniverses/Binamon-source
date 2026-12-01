@@ -94,19 +94,14 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#7d7689;font-size:.
 <div class="msg" id="msg"></div>
 
 <div class="stage" id="stage" hidden>
-  <div class="nft" id="nft">
-    <div class="in">
-      <div class="top"><span class="pill" id="cTag"></span><span class="pill" id="cId"></span></div>
-      <div id="mediaBox" style="position:relative;aspect-ratio:1/1"><div class="loading"><div><div class="spin"></div><span data-i="loadArt">Loading art from IPFS…</span></div></div></div>
-      <div class="bot"><h2 id="cName"></h2><div class="sub" id="cSub"></div></div>
-    </div>
-  </div>
+  <div id="cardBox" style="max-width:400px;width:100%;margin:0 auto"></div>
   <div>
     <div class="stats">
       <div class="st"><span data-i="element">Element</span><b class="el" id="sEl"></b></div>
       <div class="st"><span data-i="class">Class</span><b id="sClass"></b></div>
       <div class="st" id="boxAtk"><span data-i="attack">Attack</span><b id="sAtk"></b><div class="bar"><i id="bAtk"></i></div></div>
       <div class="st" id="boxHp"><span data-i="horn">Horn power</span><b id="sHp"></b><div class="bar"><i id="bHp"></i></div></div>
+      <div class="st"><span>POWER</span><b id="sPow"></b></div>
       <div class="st"><span data-i="type">Type</span><b id="sType"></b></div>
       <div class="st"><span data-i="supply">Collection supply</span><b id="sSup"></b></div>
       <div class="st w"><span data-i="owner">Owner (on-chain)</span><code id="sOwn"></code></div>
@@ -125,6 +120,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#7d7689;font-size:.
 
 <footer><div class="wrap" data-i="foot">Read-only explorer. Nothing is bought, sold or signed on this page. Data: BNB Smart Chain public RPC · Art: IPFS.</div></footer>
 
+<script src="/js/qrcode.js"></script>
+<script src="/js/card.js"></script>
 <script>
 const RPC=['https://bsc-dataseed.binance.org/','https://bsc-dataseed1.defibit.io/','https://bsc-dataseed1.ninicoin.io/','https://bsc.publicnode.com'];
 const GW=['https://ipfs.filebase.io/ipfs/','https://gateway.pinata.cloud/ipfs/','https://ipfs.io/ipfs/','https://dweb.link/ipfs/'];
@@ -183,9 +180,8 @@ async function show(id){
     const x=decDetails(d);
     $('stage').hidden=false;$('msg').textContent='';
     const e=EL[x.element]||['#ebab00','#b36b05'];
-    const n=$('nft');n.style.setProperty('--c1',e[0]);n.style.setProperty('--c2',e[1]);n.style.setProperty('--glow',e[0]+'66');
-    $('cTag').textContent=c.label;$('cId').textContent='#'+id;
-    $('cName').textContent=x.name||'—';$('cSub').textContent=`${c.label} · ${t('type')} ${x.type} · ${t('class')} ${x.class}`;
+    $('cardBox').innerHTML='';$('cardBox').appendChild(BinamonCard({id,name:x.name,element:x.element,class:x.class,attack:col==='energy'?null:x.attack,hornpower:x.hornpower,hash:x.hash,contract:c.addr,kind:col,poster:'/img/types/'+x.hash+'.webp'},{loadingLabel:t('loadArtT')}));
+    $('sPow').textContent=col==='energy'?'—':BinamonCard.power(x).toLocaleString();
     $('sEl').innerHTML=`<i style="--ec:${e[0]}"></i>${t('el_'+x.element)||x.element}`;
     $('sClass').textContent=x.class;$('sType').textContent=x.type;
     const st=col!=='energy';$('boxAtk').style.display=st?'':'none';$('boxHp').style.display=st?'':'none';
@@ -196,7 +192,6 @@ async function show(id){
     $('sOwn').innerHTML=own?`<a href="https://bscscan.com/address/${own}" target="_blank" rel="noopener">${own}</a>`:'—';
     $('sHash').innerHTML=`<a href="${GW[0]+x.hash}" target="_blank" rel="noopener">${x.hash}</a>`;
     $('links').innerHTML=`<a href="https://bscscan.com/nft/${c.addr}/${id}" target="_blank" rel="noopener">BscScan ↗</a><a href="${GW[0]+x.hash}" target="_blank" rel="noopener">${t('openArt')} ↗</a>`;
-    media(x.hash,$('mediaBox'));
     history.replaceState(null,'',`?c=${col}&id=${id}`);
   }catch(err){$('msg').className='msg err';$('msg').textContent=t('notFound')}
 }
@@ -217,11 +212,11 @@ async function loadTypes(){
     res.forEach(r=>{if(!r.result)return;const x=decType(r.result);const k=x.name+"|"+x.hash;if(!seen.has(k))seen.set(k,Object.assign(x,{idx:r.id}))});
     box.innerHTML='';
     [...seen.values()].forEach(x=>{const b=document.createElement('button');b.innerHTML=`<b>${x.name}</b><small>${t('type')} ${x.idx} · ${t('class')} ${x.class}</small>`;
-      b.onclick=()=>{$('stage').hidden=false;const nft=$('nft');nft.style.setProperty('--c1','#ebab00');nft.style.setProperty('--c2','#b36b05');
-        $('cTag').textContent=c.label;$('cId').textContent=t('type')+' '+x.idx;$('cName').textContent=x.name;$('cSub').textContent=`${c.label} · ${t('class')} ${x.class}`;
-        ['sEl','sAtk','sHp','sOwn'].forEach(i=>$(i).textContent='—');$('sClass').textContent=x.class;$('sType').textContent=x.idx;$('sSup').textContent=(supply[col]||0).toLocaleString();
+      b.onclick=()=>{$('stage').hidden=false;
+        $('cardBox').innerHTML='';$('cardBox').appendChild(BinamonCard({id:null,name:x.name,element:null,class:x.class,attack:null,hornpower:0,hash:x.hash,contract:c.addr,kind:col,poster:'/img/types/'+x.hash+'.webp'},{power:false}));
+        ['sEl','sAtk','sHp','sOwn','sPow'].forEach(i=>$(i).textContent='—');$('sClass').textContent=x.class;$('sType').textContent=x.idx;$('sSup').textContent=(supply[col]||0).toLocaleString();
         $('sHash').innerHTML=`<a href="${GW[0]+x.hash}" target="_blank" rel="noopener">${x.hash}</a>`;$('links').innerHTML='';
-        media(x.hash,$('mediaBox'));window.scrollTo({top:$('stage').offsetTop-20,behavior:'smooth'});};
+        window.scrollTo({top:$('stage').offsetTop-20,behavior:'smooth'});};
       box.appendChild(b)});
   }catch(e){box.innerHTML=`<div class="msg err">${t('rpcErr')}</div>`}
 }
