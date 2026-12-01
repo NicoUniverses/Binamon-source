@@ -167,6 +167,7 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] .eyebrow{letter-spacing:.08em}
     <li><a href="#gallery" data-i="nav4">Gallery</a></li>
     <li><a href="#cardsec" data-i="navC">Cards</a></li>
     <li><a href="/market" data-i="navM">Collection</a></li>
+    <li><a href="/wallet" data-i="navW">Wallet</a></li>
     <li><a href="#dao">DAO</a></li>
     <li><a href="#blog">Blog</a></li>
   </ul>
@@ -221,6 +222,7 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] .eyebrow{letter-spacing:.08em}
     <p class="lead" data-i="cpP">A preview of the full collection indexed from BNB Smart Chain: the strongest card of every species, plus the element mix of each set.</p>
     <div class="cp-sets" id="cpSets"></div>
     <div class="cp-rail" id="cpRail"><div class="cs-msg" data-i="cpLoad">Loading the collection…</div></div>
+    <form class="cs-form" style="margin-top:6px" onsubmit="event.preventDefault();location.href='/wallet?a='+encodeURIComponent(this.a.value.trim())"><input name="a" placeholder="0x… wallet address" style="max-width:480px;font-family:ui-monospace,Menlo,monospace;font-size:1rem" required><button class="btn" type="submit" data-i="cpW">See a wallet's cards</button></form>
     <div class="btns"><a class="btn primary" href="/market" data-i="cpAll">Browse the full collection →</a></div>
   </div>
 </section>
@@ -430,6 +432,7 @@ document.querySelectorAll('.gal img,.comic img').forEach(i=>i.addEventListener('
 lb.addEventListener('click',()=>lb.classList.remove('on'));
 // i18n EN/ES
 const ES={
+navW:"Wallet",cpW:"Ver las cartas de una wallet",
 cpE:"La colección",cpH:"Más de <span>500.000</span> Binamons",cpP:"Un adelanto de la colección completa indexada desde BNB Smart Chain: la carta más fuerte de cada especie y la mezcla de elementos de cada serie.",cpLoad:"Cargando la colección…",cpAll:"Ver la colección completa →",
 csE:"Genesis · Z1 · Energy",csH:"Mirá cualquier <span>carta</span>",csP:"Ingresá el ID de una carta. Sus estadísticas se leen en vivo desde los contratos originales en BNB Smart Chain y se muestra con el diseño de carta original de 2021 y su arte animado.",csGo:"Ver carta",csRnd:"🎲 Al azar",csFull:"Abrir en el explorador de cartas →",
 navM:"Colección",cxM:"Ver la colección →",
@@ -477,6 +480,7 @@ ft:"Binamon Ltd · 2021–2023. Hoy una DAO de la comunidad.<br>Coleccioná mons
 tm:"Esta es una página de archivo. Aquí no se ofrecen ni venden tokens ni NFT de Binamon, y nada de lo que dice es consejo financiero. Los canales de Telegram y Discord ya no son oficiales."
 };
 const ZH={
+navW:"钱包",cpW:"查看钱包中的卡牌",
 cpE:"收藏",cpH:"超过 <span>500,000</span> 只 Binamon",cpP:"来自 BNB 智能链索引的完整收藏预览：每个物种最强的卡牌，以及各系列的元素分布。",cpLoad:"正在加载收藏…",cpAll:"浏览完整收藏 →",
 csE:"Genesis · Z1 · Energy",csH:"查看任意 <span>卡牌</span>",csP:"输入卡牌 ID。属性实时读取自 BNB 智能链上的原始合约，并以 2021 年原版卡牌设计和动态作品展示。",csGo:"查看卡牌",csRnd:"🎲 随机",csFull:"在卡牌浏览器中打开 →",
 navM:"收藏",cxM:"浏览收藏 →",

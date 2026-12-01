@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BINAMON — Wallet viewer · see every card a wallet holds</title>
+<meta name="description" content="Paste any BNB Smart Chain address and see every Binamon card (Genesis, Z1, Energy) it holds. No wallet connection.">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#EBAB00;--bg:#0b0a10;--bg2:#14121c;--ink:#f4f1ea;--mute:#a9a3b4;--line:#2a2635}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse at 50% -10%,#ebab001c,transparent 55%),var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;min-height:100vh}
+html[lang=zh-Hans] body,html[lang=zh-Hans] h1{font-family:"Noto Sans SC","PingFang SC",sans-serif}
+a{color:var(--gold);text-decoration:none}
+h1{font-family:Fredoka,Inter,sans-serif;line-height:1.15;font-size:clamp(2rem,5vw,3.2rem)}h1 span{color:var(--gold)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;gap:16px;flex-wrap:wrap}
+nav img{height:34px}nav .r{display:flex;gap:18px;align-items:center;font:500 .92rem Inter}
+.lang{display:flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{background:none;border:0;color:var(--mute);font:600 .75rem Inter;padding:5px 10px;border-radius:999px;cursor:pointer}
+.lang button.on{background:var(--gold);color:#111}
+header{padding:30px 0 10px}header p{color:#d4cedd;max-width:760px;margin-top:8px}
+form{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 10px}
+input{flex:1;min-width:260px;background:#0f0d16;border:1px solid var(--line);border-radius:12px;color:var(--ink);font:500 1.05rem ui-monospace,Menlo,monospace;padding:14px 16px;outline:none}
+input:focus{border-color:var(--gold)}
+.btn{border:1px solid var(--line);background:#ffffff0d;color:var(--ink);font:600 .95rem Inter;padding:14px 20px;border-radius:12px;cursor:pointer}
+.btn.p{background:var(--gold);color:#140f00;border-color:var(--gold)}
+.msg{min-height:24px;margin:8px 0;color:var(--mute)}.msg.err{color:#ff7b8f}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.sum button{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-align:left;color:var(--ink);cursor:pointer}
+.sum button.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.sum span{display:block;color:var(--mute);font:600 .72rem Inter;letter-spacing:.14em;text-transform:uppercase}
+.sum b{font:700 1.6rem Fredoka}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 16px;color:var(--mute)}
+select{background:#0f0d16;border:1px solid var(--line);border-radius:10px;color:var(--ink);font:500 .9rem Inter;padding:9px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px 16px;padding-bottom:20px}
+.grid>a{color:inherit;transition:transform .2s}.grid>a:hover{transform:translateY(-5px);text-decoration:none}
+.more{display:block;margin:10px auto 60px;background:var(--gold);color:#140f00;border:0;border-radius:12px;padding:13px 26px;font:600 .95rem Inter;cursor:pointer}
+.more[hidden]{display:none}
+.bar{height:4px;background:#ffffff12;border-radius:4px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+footer{border-top:1px solid var(--line);padding:26px 0;color:#7d7689;font-size:.82rem}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/"><img src="/img/logo.png" alt="Binamon"></a>
+  <div class="r"><a href="/" data-i="home">Home</a><a href="/cards" data-i="explorer">Card explorer</a><a href="/market" data-i="coll">Collection</a>
+  <div class="lang"><button data-l="en" class="on">EN</button><button data-l="es">ES</button><button data-l="zh">中文</button></div></div>
+</nav>
+<div class="wrap">
+<header>
+  <h1 data-i="h1">Wallet <span>viewer</span></h1>
+  <p data-i="intro">Paste any BNB Smart Chain address to see every Binamon card it holds — Genesis, Z1 and Energy. Nothing is connected or signed: the page only reads public blockchain data.</p>
+</header>
+<form id="f"><input id="addr" placeholder="0x…" autocomplete="off" spellcheck="false" required><button class="btn p" type="submit" data-i="go">Show cards</button></form>
+<div class="msg" id="msg"></div><div class="bar" id="bar" hidden><i></i></div>
+<div class="sum" id="sum" hidden></div>
+<div class="tools" id="tools" hidden><span data-i="sort">Sort by</span>
+  <select id="sortSel"><option value="pow" data-i="sPow">Power</option><option value="id" data-i="sId">ID</option><option value="el" data-i="sEl">Element</option><option value="sp" data-i="sSp">Species</option></select>
+  <a id="bsc" target="_blank" rel="noopener">BscScan ↗</a></div>
+<div class="grid" id="grid"></div>
+<button class="more" id="more" hidden data-i="more">Show more</button>
+</div>
+<footer><div class="wrap" data-i="foot">Read-only. No wallet connection, nothing is bought, sold or signed. Holdings read live from BNB Smart Chain; stats from the collection index.</div></footer>
+<script src="/js/qrcode.js"></script>
+<script src="/js/card.js"></script>
+<script>
+const RPC=['https://bsc-dataseed.binance.org/','https://bsc-dataseed1.defibit.io/','https://bsc-dataseed1.ninicoin.io/','https://bsc-rpc.publicnode.com'];
+const MC='0xcA11bde05977b3631167028862bE2a173976CA11';
+const EL=['Fire','Water','Forest','Light','Psiquic','Quantum'];const PR=[5,4,1/0.35,1/0.15,25,100];
+const NAMES={genesis:'Genesis',z1:'Z1',energy:'Energy'};
+const PAGE=60;let META,BINS={},HOLD={},cur='genesis',rows=[],shown=0,I={};
+const $=id=>document.getElementById(id);const t=k=>I[k]||k;
+const h32=n=>BigInt(n).toString(16).padStart(64,'0');
+const W=(h,i)=>BigInt('0x'+h.slice(i*64,i*64+64));
+async function call(to,data){let e;for(const u of RPC){try{const r=await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_call',params:[{to,data},'latest']})});const j=await r.json();if(j.error)throw new Error(j.error.message);return j.result}catch(x){e=x}}throw e}
+function enc(target,datas){const tg=target.toLowerCase().slice(2).padStart(64,'0');const tu=datas.map(d=>{const b=d.slice(2),l=b.length/2;return tg+h32(1)+h32(96)+h32(l)+b.padEnd(Math.ceil(l/32)*64,'0')});let head='',off=datas.length*32;for(const x of tu){head+=h32(off);off+=x.length/2}return '0x82ad56cb'+h32(32)+h32(datas.length)+head+tu.join('')}
+function dec(r){const h=r.slice(2),base=Number(W(h,0))/32,n=Number(W(h,base)),arr=h.slice((base+1)*64),out=[];for(let i=0;i<n;i++){const x=arr.slice(Number(W(arr,i))*2),ok=W(x,0)===1n,bo=Number(W(x,1))/32,l=Number(W(x,bo));out.push(ok&&l?'0x'+x.slice((bo+1)*64,(bo+1)*64+l*2):null)}return out}
+async function holdings(col,addr,prog){
+  const c=META.collections[col].address,a=addr.slice(2).toLowerCase().padStart(64,'0');
+  const bal=parseInt(await call(c,'0x70a08231'+a),16)||0;const ids=[];
+  for(let i=0;i<bal;i+=400){const n=Math.min(400,bal-i);const r=dec(await call(MC,enc(c,[...Array(n).keys()].map(k=>'0x2f745c59'+a+h32(i+k)))));r.forEach(x=>{if(x)ids.push(parseInt(x,16))});prog(ids.length)}
+  return {bal,ids};
+}
+async function lookup(addr){
+  addr=addr.trim();
+  if(!/^0x[0-9a-fA-F]{40}$/.test(addr)){$('msg').className='msg err';$('msg').textContent=t('bad');return}
+  $('msg').className='msg';$('msg').textContent=t('reading');$('grid').innerHTML='';$('sum').hidden=true;$('tools').hidden=true;$('more').hidden=true;
+  history.replaceState(null,'','?a='+addr);
+  try{
+    if(!META){META=await (await fetch('/data/types.json')).json()}
+    const bals={};const a=addr.slice(2).toLowerCase().padStart(64,'0');
+    await Promise.all(Object.keys(META.collections).map(async c=>{bals[c]=parseInt(await call(META.collections[c].address,'0x70a08231'+a),16)||0}));
+    const total=Object.values(bals).reduce((x,y)=>x+y,0);let got=0;$('bar').hidden=false;
+    for(const c of Object.keys(META.collections)){
+      if(!BINS[c])BINS[c]=new Uint8Array(await (await fetch('/data/'+c+'.bin')).arrayBuffer());
+      const base=got;HOLD[c]=(await holdings(c,addr,n=>{$('bar').firstChild.style.width=((base+n)/Math.max(1,total)*100)+'%'})).ids;got+=HOLD[c].length;
+    }
+    $('bar').hidden=true;
+    if(!total){$('msg').textContent=t('none');return}
+    $('msg').textContent='';
+    cur=Object.keys(HOLD).find(c=>HOLD[c].length)||'genesis';
+    $('sum').hidden=false;$('tools').hidden=false;$('bsc').href='https://bscscan.com/address/'+addr+'#tokentxns';
+    renderSum();render();
+  }catch(e){$('bar').hidden=true;$('msg').className='msg err';$('msg').textContent=t('rpcErr')}
+}
+function renderSum(){
+  $('sum').innerHTML=Object.keys(HOLD).map(c=>`<button data-c="${c}" class="${c===cur?'on':''}"><span>${NAMES[c]}</span><b>${HOLD[c].length.toLocaleString()}</b></button>`).join('')+
+    `<button disabled><span>${t('total')}</span><b>${Object.values(HOLD).reduce((x,y)=>x+y.length,0).toLocaleString()}</b></button>`;
+  $('sum').querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{cur=b.dataset.c;renderSum();render()});
+}
+function stat(c,id){const d=BINS[c],o=(id-1)*4,ty=META.collections[c].types[d[o]]||{name:'?',class:0,hash:''};return{id,ty,atk:d[o+1],hp:d[o+2],el:d[o+3],pow:ty.class*d[o+1]*d[o+2]*(PR[d[o+3]]||100)}}
+function render(){
+  const s=$('sortSel').value;rows=HOLD[cur].map(id=>stat(cur,id));
+  const f={pow:(a,b)=>b.pow-a.pow||a.id-b.id,id:(a,b)=>a.id-b.id,el:(a,b)=>a.el-b.el||b.pow-a.pow,sp:(a,b)=>a.ty.name.localeCompare(b.ty.name)||b.pow-a.pow}[s];
+  rows.sort(f);shown=0;$('grid').innerHTML='';more();
+}
+function more(){
+  const frag=document.createDocumentFragment();
+  for(const r of rows.slice(shown,shown+PAGE)){const a=document.createElement('a');a.href=`/cards?c=${cur}&id=${r.id}`;
+    a.appendChild(BinamonCard({id:r.id,name:r.ty.name,element:EL[r.el],class:r.ty.class,attack:cur==='energy'?null:r.atk,hornpower:r.hp,hash:r.ty.hash,contract:META.collections[cur].address,kind:cur,poster:'/img/types/'+r.ty.hash+'.webp'},{video:false,hoverPlay:true}));frag.appendChild(a)}
+  $('grid').appendChild(frag);shown+=PAGE;$('more').hidden=shown>=rows.length;
+}
+$('more').onclick=more;$('sortSel').onchange=render;
+$('f').onsubmit=e=>{e.preventDefault();lookup($('addr').value)};
+const D={
+en:{home:"Home",explorer:"Card explorer",coll:"Collection",h1:"Wallet <span>viewer</span>",intro:"Paste any BNB Smart Chain address to see every Binamon card it holds — Genesis, Z1 and Energy. Nothing is connected or signed: the page only reads public blockchain data.",go:"Show cards",sort:"Sort by",sPow:"Power",sId:"ID",sEl:"Element",sSp:"Species",more:"Show more",foot:"Read-only. No wallet connection, nothing is bought, sold or signed. Holdings read live from BNB Smart Chain; stats from the collection index.",bad:"That doesn't look like a valid address (0x + 40 characters).",reading:"Reading the blockchain…",none:"This wallet holds no Binamon cards.",rpcErr:"Could not reach the blockchain. Try again in a moment.",total:"Total"},
+es:{home:"Inicio",explorer:"Explorador de cartas",coll:"Colección",h1:"Visor de <span>wallets</span>",intro:"Pegá cualquier dirección de BNB Smart Chain y mirá todas las cartas Binamon que tiene: Genesis, Z1 y Energy. No se conecta ni se firma nada: la página solo lee datos públicos de la blockchain.",go:"Ver cartas",sort:"Ordenar por",sPow:"Poder",sId:"ID",sEl:"Elemento",sSp:"Especie",more:"Ver más",foot:"Solo lectura. Sin conectar billetera; no se compra, vende ni firma nada. Las tenencias se leen en vivo de BNB Smart Chain; las estadísticas, del índice de la colección.",bad:"Esa dirección no parece válida (0x + 40 caracteres).",reading:"Leyendo la blockchain…",none:"Esta wallet no tiene cartas Binamon.",rpcErr:"No se pudo conectar con la blockchain. Probá de nuevo en un momento.",total:"Total"},
+zh:{home:"首页",explorer:"卡牌浏览器",coll:"收藏",h1:"钱包 <span>查看器</span>",intro:"粘贴任意 BNB 智能链地址，即可查看其持有的全部 Binamon 卡牌（Genesis、Z1 和 Energy）。无需连接钱包，也不进行任何签名：页面只读取公开的区块链数据。",go:"查看卡牌",sort:"排序",sPow:"战力",sId:"ID",sEl:"元素",sSp:"物种",more:"显示更多",foot:"只读。无需连接钱包，不进行任何买卖或签名。持有数据实时读取自 BNB 智能链；属性来自收藏索引。",bad:"地址格式无效（0x + 40 个字符）。",reading:"正在读取区块链…",none:"该钱包没有 Binamon 卡牌。",rpcErr:"无法连接区块链，请稍后再试。",total:"总计"}};
+function setLang(l){I=D[l];document.documentElement.lang=l==='zh'?'zh-Hans':l;document.querySelectorAll('[data-i]').forEach(e=>{const v=I[e.dataset.i];if(v)e.innerHTML=v});document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));try{localStorage.setItem('bmon-lang',l)}catch(e){}}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);if(!$('sum').hidden)renderSum()});
+let pref='en';try{const nl=(navigator.language||'').toLowerCase();pref=localStorage.getItem('bmon-lang')||(nl.startsWith('es')?'es':nl.startsWith('zh')?'zh':'en')}catch(e){}
+setLang(pref);
+const qa=new URLSearchParams(location.search).get('a');if(qa){$('addr').value=qa;lookup(qa)}
+</script>
+</body>
+</html>
