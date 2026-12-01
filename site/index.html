@@ -145,6 +145,15 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] .eyebrow{letter-spacing:.08em}
 .cs-stats b{font:700 1.45rem Fredoka}
 .cs-stats .w{grid-column:1/-1}.cs-stats code{font-size:.82rem;word-break:break-all}
 .cs-msg{color:var(--mute);padding:20px 0}
+.cp-sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:28px 0 26px}
+.cp-set{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px 20px;color:var(--ink);display:block}
+.cp-set:hover{border-color:#ebab0088;text-decoration:none}
+.cp-set b{font:700 1.7rem Fredoka;color:var(--gold)}.cp-set span{color:var(--mute);font-size:.9rem;margin-left:6px}
+.cp-set h3{font-size:1.15rem;margin-bottom:2px}
+.cp-dist{display:flex;height:8px;border-radius:8px;overflow:hidden;margin-top:12px}.cp-dist i{height:100%}
+.cp-rail{display:grid;grid-auto-flow:column;grid-auto-columns:200px;gap:16px;overflow-x:auto;padding:6px 2px 18px;scroll-snap-type:x mandatory}
+.cp-rail>a{scroll-snap-align:start;color:inherit;transition:transform .2s}.cp-rail>a:hover{transform:translateY(-5px);text-decoration:none}
+.cp-rail::-webkit-scrollbar{height:8px}.cp-rail::-webkit-scrollbar-thumb{background:#2a2635;border-radius:8px}
 </style>
 </head>
 <body>
@@ -202,6 +211,17 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] .eyebrow{letter-spacing:.08em}
         <div class="btns"><a class="btn" id="csFull" href="/cards?c=genesis&id=207577" data-i="csFull">Open in the card explorer →</a><a class="btn" href="/market" data-i="cxM">Browse the collection →</a></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="collprev">
+  <div class="wrap">
+    <div class="eyebrow" data-i="cpE">The collection</div>
+    <h2 data-i="cpH">Over <span>500,000</span> Binamons</h2>
+    <p class="lead" data-i="cpP">A preview of the full collection indexed from BNB Smart Chain: the strongest card of every species, plus the element mix of each set.</p>
+    <div class="cp-sets" id="cpSets"></div>
+    <div class="cp-rail" id="cpRail"><div class="cs-msg" data-i="cpLoad">Loading the collection…</div></div>
+    <div class="btns"><a class="btn primary" href="/market" data-i="cpAll">Browse the full collection →</a></div>
   </div>
 </section>
 
@@ -410,6 +430,7 @@ document.querySelectorAll('.gal img,.comic img').forEach(i=>i.addEventListener('
 lb.addEventListener('click',()=>lb.classList.remove('on'));
 // i18n EN/ES
 const ES={
+cpE:"La colección",cpH:"Más de <span>500.000</span> Binamons",cpP:"Un adelanto de la colección completa indexada desde BNB Smart Chain: la carta más fuerte de cada especie y la mezcla de elementos de cada serie.",cpLoad:"Cargando la colección…",cpAll:"Ver la colección completa →",
 csE:"Genesis · Z1 · Energy",csH:"Mirá cualquier <span>carta</span>",csP:"Ingresá el ID de una carta. Sus estadísticas se leen en vivo desde los contratos originales en BNB Smart Chain y se muestra con el diseño de carta original de 2021 y su arte animado.",csGo:"Ver carta",csRnd:"🎲 Al azar",csFull:"Abrir en el explorador de cartas →",
 navM:"Colección",cxM:"Ver la colección →",
 navC:"Cartas",toCards:"🔎 Buscar una carta por ID",cxH:"Explorador de cartas · Genesis, Z1 y Energy",cxP:"Ingresá el ID de cualquier carta y mirá sus estadísticas leídas en vivo desde los contratos originales en BNB Smart Chain, con su arte animado desde IPFS. 209.876 Genesis, 158.931 Z1 y 131.019 Energy.",cxB:"Abrir el explorador →",
@@ -456,6 +477,7 @@ ft:"Binamon Ltd · 2021–2023. Hoy una DAO de la comunidad.<br>Coleccioná mons
 tm:"Esta es una página de archivo. Aquí no se ofrecen ni venden tokens ni NFT de Binamon, y nada de lo que dice es consejo financiero. Los canales de Telegram y Discord ya no son oficiales."
 };
 const ZH={
+cpE:"收藏",cpH:"超过 <span>500,000</span> 只 Binamon",cpP:"来自 BNB 智能链索引的完整收藏预览：每个物种最强的卡牌，以及各系列的元素分布。",cpLoad:"正在加载收藏…",cpAll:"浏览完整收藏 →",
 csE:"Genesis · Z1 · Energy",csH:"查看任意 <span>卡牌</span>",csP:"输入卡牌 ID。属性实时读取自 BNB 智能链上的原始合约，并以 2021 年原版卡牌设计和动态作品展示。",csGo:"查看卡牌",csRnd:"🎲 随机",csFull:"在卡牌浏览器中打开 →",
 navM:"收藏",cxM:"浏览收藏 →",
 navC:"卡牌",toCards:"🔎 按 ID 查询卡牌",cxH:"卡牌浏览器 · Genesis、Z1 与 Energy",cxP:"输入任意卡牌 ID，即可查看实时读取自 BNB 智能链原始合约的属性，以及来自 IPFS 的动态作品。共 209,876 张 Genesis、158,931 张 Z1 和 131,019 张 Energy。",cxB:"打开浏览器 →",
@@ -548,6 +570,29 @@ $('csRnd').onclick=()=>{const v=1+Math.floor(Math.random()*sup[col]);$('csId').v
 document.querySelectorAll('#csTabs button').forEach(b=>b.onclick=()=>{col=b.dataset.c;document.querySelectorAll('#csTabs button').forEach(x=>x.classList.toggle('on',x===b));const v=parseInt($('csId').value,10);if(v>0)show(v)});
 let started=true;{const r=1+Math.floor(Math.random()*sup.genesis);$('csId').value=r;show(r)}
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{if(started){const v=parseInt($('csId').value,10);if(v>0)show(v)}}));
+})();
+</script>
+<script>
+(async function(){
+  const EL=['Fire','Water','Forest','Light','Psiquic','Quantum'];const EC=['#ff3b2f','#1e88ff','#22c25a','#e9d10f','#e83ea0','#8b4dff'];
+  const PR=[5,4,1/0.35,1/0.15,25,100];
+  const $=id=>document.getElementById(id);
+  try{
+    const meta=await (await fetch('/data/types.json')).json();
+    const names={genesis:'Genesis',z1:'Z1',energy:'Energy'};
+    const bins={};
+    for(const c of Object.keys(meta.collections)){bins[c]=new Uint8Array(await (await fetch('/data/'+c+'.bin')).arrayBuffer())}
+    $('cpSets').innerHTML=Object.entries(meta.collections).map(([c,m])=>{const d=bins[c],cnt=[0,0,0,0,0,0];for(let i=3;i<d.length;i+=4)if(d[i]<6)cnt[d[i]]++;const tot=cnt.reduce((a,b)=>a+b,0)||1;
+      return `<a class="cp-set" href="/market"><h3>${names[c]}</h3><b>${m.supply.toLocaleString()}</b><span>NFT</span><div class="cp-dist">${cnt.map((n,i)=>`<i title="${EL[i]}: ${n.toLocaleString()}" style="width:${n/tot*100}%;background:${EC[i]}"></i>`).join('')}</div></a>`}).join('');
+    // strongest Genesis card of every species (original POWER formula)
+    const g=bins.genesis,types=meta.collections.genesis.types,best=new Map();
+    for(let i=0;i<g.length/4;i++){const o=i*4,ty=types[g[o]];if(!ty||g[o+3]>5)continue;const p=ty.class*g[o+1]*g[o+2]*PR[g[o+3]];const k=ty.name;const cur=best.get(k);if(!cur||p>cur.p)best.set(k,{p,id:i+1,o})}
+    const picks=[...best.values()].sort((a,b)=>b.p-a.p);
+    $('cpRail').innerHTML='';
+    for(const b of picks){const o=b.o,ty=types[g[o]];const a=document.createElement('a');a.href='/cards?c=genesis&id='+b.id;
+      a.appendChild(BinamonCard({id:b.id,name:ty.name,element:EL[g[o+3]],class:ty.class,attack:g[o+1],hornpower:g[o+2],hash:ty.hash,contract:meta.collections.genesis.address,kind:'genesis',poster:'/img/types/'+ty.hash+'.webp'},{video:false,hoverPlay:true}));
+      $('cpRail').appendChild(a)}
+  }catch(e){$('cpRail').innerHTML=''}
 })();
 </script>
 </body>
