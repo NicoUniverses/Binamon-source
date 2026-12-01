@@ -6,7 +6,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-const RPC = ['https://bsc-dataseed.binance.org/', 'https://bsc-dataseed1.defibit.io/', 'https://bsc-dataseed1.ninicoin.io/', 'https://bsc.publicnode.com', 'https://bsc-dataseed2.binance.org/'];
+const RPC = ['https://bsc-dataseed.binance.org/', 'https://bsc-dataseed1.binance.org/', 'https://bsc-dataseed2.binance.org/', 'https://bsc-dataseed3.binance.org/', 'https://bsc-dataseed4.binance.org/', 'https://bsc-dataseed1.defibit.io/', 'https://bsc-dataseed1.ninicoin.io/', 'https://bsc-rpc.publicnode.com', 'https://1rpc.io/bnb', 'https://bsc.drpc.org'];
+const bad = new Map();
+let errLogs = 0;
 const GW = ['https://ipfs.filebase.io/ipfs/', 'https://gateway.pinata.cloud/ipfs/', 'https://ipfs.io/ipfs/'];
 const COL = {
   genesis: '0x39F742ba717F6203e081fBC0418FA60F1e245Ea1',
@@ -31,16 +33,23 @@ const req = (to, data, id) => ({ jsonrpc: '2.0', id, method: 'eth_call', params:
 
 let rr = 0;
 async function rpc(batch) {
-  for (let attempt = 0; attempt < 12; attempt++) {
-    const url = RPC[rr++ % RPC.length];
+  for (let attempt = 0; attempt < 40; attempt++) {
+    let url = RPC[rr++ % RPC.length];
+    if ((bad.get(url) || 0) > Date.now()) { await sleep(100); continue; }
     try {
       const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(batch), signal: AbortSignal.timeout(30000) });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const j = await r.json();
       const arr = Array.isArray(j) ? j : [j];
-      if (arr.some(x => x.error && /limit|rate|exceed/i.test(x.error.message || ''))) throw new Error('rate');
+      const err = arr.find(x => x.error);
+      if (err && !/revert|nonexistent|invalid token/i.test(err.error.message || '')) throw new Error('rpc: ' + err.error.message);
+      if (arr.length !== batch.length) throw new Error('short batch ' + arr.length);
       return arr;
-    } catch (e) { await sleep(500 * (attempt + 1)); }
+    } catch (e) {
+      bad.set(url, Date.now() + 15000);
+      if (errLogs++ < 40) console.log('retry', url, String(e.message || e).slice(0, 120));
+      await sleep(Math.min(8000, 300 * (attempt + 1)));
+    }
   }
   throw new Error('RPC failed');
 }
@@ -49,7 +58,7 @@ async function buildCollection(col, addr, types) {
   const [s] = await rpc([req(addr, SEL.totalSupply, 0)]);
   const supply = parseInt(s.result, 16);
   const buf = Buffer.alloc(supply * 4);
-  const BATCH = 80, CONC = 6;
+  const BATCH = 25, CONC = 4;
   let next = 1, done = 0, missing = [];
   async function worker() {
     while (next <= supply) {
