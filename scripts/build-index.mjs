@@ -31,13 +31,31 @@ const decDetails = r => { const h = r.slice(2); const a = h.slice(Number(W(h, 0)
 const decType = r => { const h = r.slice(2); return typeT(h.slice(Number(W(h, 0)) / 32 * 64)); };
 const req = (to, data, id) => ({ jsonrpc: '2.0', id, method: 'eth_call', params: [{ to, data }, 'latest'] });
 
+const MC = '0xcA11bde05977b3631167028862bE2a173976CA11'; // Multicall3 on BSC
+const h32 = n => BigInt(n).toString(16).padStart(64, '0');
+function encAggregate3(target, datas) {
+  // aggregate3((address target,bool allowFailure,bytes callData)[])
+  const tgt = target.toLowerCase().replace('0x', '').padStart(64, '0');
+  const tuples = datas.map(d => { const b = d.replace('0x', ''); const len = b.length / 2; const padded = b.padEnd(Math.ceil(len / 32) * 64, '0'); return tgt + h32(1) + h32(96) + h32(len) + padded; });
+  let head = '', off = datas.length * 32; for (const t of tuples) { head += h32(off); off += t.length / 2; }
+  return '0x82ad56cb' + h32(32) + h32(datas.length) + head + tuples.join('');
+}
+function decAggregate3(r) {
+  const h = r.slice(2); const base = Number(W(h, 0)) / 32; const n = Number(W(h, base)); const arr = h.slice((base + 1) * 64); const out = [];
+  for (let i = 0; i < n; i++) { const t = arr.slice(Number(W(arr, i)) * 2); const ok = W(t, 0) === 1n; const bo = Number(W(t, 1)) / 32; const len = Number(W(t, bo)); out.push(ok && len ? '0x' + t.slice((bo + 1) * 64, (bo + 1) * 64 + len * 2) : null); }
+  return out;
+}
+async function multi(target, datas) {
+  const [r] = await rpc([req(MC, encAggregate3(target, datas), 1)].map(x => x));
+  return decAggregate3(r.result);
+}
 let rr = 0;
 async function rpc(batch) {
   for (let attempt = 0; attempt < 40; attempt++) {
     let url = RPC[rr++ % RPC.length];
     if ((bad.get(url) || 0) > Date.now()) { await sleep(100); continue; }
     try {
-      const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(batch), signal: AbortSignal.timeout(30000) });
+      const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(batch.length === 1 ? batch[0] : batch), signal: AbortSignal.timeout(30000) });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const j = await r.json();
       const arr = Array.isArray(j) ? j : [j];
@@ -58,22 +76,22 @@ async function buildCollection(col, addr, types) {
   const [s] = await rpc([req(addr, SEL.totalSupply, 0)]);
   const supply = parseInt(s.result, 16);
   const buf = Buffer.alloc(supply * 4);
-  const BATCH = 25, CONC = 4;
+  const BATCH = 500, CONC = 3;
   let next = 1, done = 0, missing = [];
   async function worker() {
     while (next <= supply) {
       const start = next; next += BATCH;
       const ids = []; for (let i = start; i < start + BATCH && i <= supply; i++) ids.push(i);
-      const res = await rpc(ids.map(id => req(addr, SEL.tokenDetails + pad(id), id)));
-      for (const r of res) {
-        const id = Number(r.id);
-        if (!r.result || r.result === '0x') { missing.push(id); continue; }
-        const d = decDetails(r.result);
+      const res = await multi(addr, ids.map(id => SEL.tokenDetails + pad(id)));
+      for (let k = 0; k < ids.length; k++) {
+        const id = ids[k]; const result = res[k];
+        if (!result) { missing.push(id); continue; }
+        const d = decDetails(result);
         const o = (id - 1) * 4;
         buf[o] = d.type; buf[o + 1] = Math.min(255, d.attack); buf[o + 2] = Math.min(255, d.hp);
         let e = EL.indexOf(d.element); buf[o + 3] = e < 0 ? 255 : e;
       }
-      done += ids.length;
+      done += ids.length; await sleep(250);
       if (done % 8000 < BATCH) console.log(col, done, '/', supply);
     }
   }
@@ -95,8 +113,8 @@ async function loadTypes(addr) {
   const out = [];
   for (let i = 0; i < n; i += 40) {
     const ids = []; for (let k = i; k < Math.min(n, i + 40); k++) ids.push(k);
-    const res = await rpc(ids.map(k => req(addr, SEL.typeByIndex + pad(k), k)));
-    res.sort((a, b) => a.id - b.id).forEach(r => out[r.id] = decType(r.result));
+    const res = await multi(addr, ids.map(k => SEL.typeByIndex + pad(k)));
+    res.forEach((r, j) => out[ids[j]] = r ? decType(r) : { class: 0, hash: '', name: '?' });
   }
   return out;
 }
