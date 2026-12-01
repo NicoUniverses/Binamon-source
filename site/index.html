@@ -188,6 +188,23 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] .eyebrow{letter-spacing:.08em}
   </div>
 </section>
 
+<section id="cardsec">
+  <div class="wrap">
+    <div class="eyebrow" data-i="csE">Genesis · Z1 · Energy</div>
+    <h2 data-i="csH">See any <span>card</span></h2>
+    <p class="lead" data-i="csP">Enter a card ID. Its stats are read live from the original contracts on BNB Smart Chain and it is shown with the original 2021 card design and animated art.</p>
+    <div class="cs-tabs" id="csTabs"><button data-c="genesis" class="on">Genesis</button><button data-c="z1">Z1</button><button data-c="energy">Energy</button></div>
+    <form id="csForm" class="cs-form"><input id="csId" type="number" min="1" value="" inputmode="numeric" required><button class="btn primary" type="submit" data-i="csGo">Show card</button><button class="btn" type="button" id="csRnd" data-i="csRnd">🎲 Random</button></form>
+    <div class="cs-grid">
+      <div id="csCard" class="cs-card"></div>
+      <div>
+        <div class="cs-stats" id="csStats"></div>
+        <div class="btns"><a class="btn" id="csFull" href="/cards?c=genesis&id=207577" data-i="csFull">Open in the card explorer →</a><a class="btn" href="/market" data-i="cxM">Browse the collection →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="numbers">
   <div class="wrap">
     <div class="eyebrow" data-i="numE">By the numbers</div>
@@ -244,23 +261,6 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] .eyebrow{letter-spacing:.08em}
       <div class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.65-.38l-1.86 3.22a11.4 11.4 0 00-9.86 0L5.21 5.92a.38.38 0 00-.65.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg></div>
       <div class="tx"><h3 data-i="apkH">Binamon Runner for Android</h3><p data-i="apkP">Version 1.0 · com.Binamon.Runner · 217 MB · Android 5.0+. The game servers are offline, so it is kept as a collector’s piece.</p><small data-i="apkS">The app is no longer on Google Play. Archived copy hosted by a third-party APK mirror.</small></div>
       <a class="btn primary" href="https://apkcombo.com/binamon-runner/com.Binamon.Runner/" target="_blank" rel="noopener" data-i="apkB">Download APK ↗</a>
-    </div>
-  </div>
-</section>
-
-<section id="cardsec">
-  <div class="wrap">
-    <div class="eyebrow" data-i="csE">Genesis · Z1 · Energy</div>
-    <h2 data-i="csH">See any <span>card</span></h2>
-    <p class="lead" data-i="csP">Enter a card ID. Its stats are read live from the original contracts on BNB Smart Chain and it is shown with the original 2021 card design and animated art.</p>
-    <div class="cs-tabs" id="csTabs"><button data-c="genesis" class="on">Genesis</button><button data-c="z1">Z1</button><button data-c="energy">Energy</button></div>
-    <form id="csForm" class="cs-form"><input id="csId" type="number" min="1" value="207577" inputmode="numeric" required><button class="btn primary" type="submit" data-i="csGo">Show card</button><button class="btn" type="button" id="csRnd" data-i="csRnd">🎲 Random</button></form>
-    <div class="cs-grid">
-      <div id="csCard" class="cs-card"></div>
-      <div>
-        <div class="cs-stats" id="csStats"></div>
-        <div class="btns"><a class="btn" id="csFull" href="/cards?c=genesis&id=207577" data-i="csFull">Open in the card explorer →</a><a class="btn" href="/market" data-i="cxM">Browse the collection →</a></div>
-      </div>
     </div>
   </div>
 </section>
@@ -546,7 +546,7 @@ async function show(id){
 $('csForm').onsubmit=e=>{e.preventDefault();const v=parseInt($('csId').value,10);if(v>0)show(v)};
 $('csRnd').onclick=()=>{const v=1+Math.floor(Math.random()*sup[col]);$('csId').value=v;show(v)};
 document.querySelectorAll('#csTabs button').forEach(b=>b.onclick=()=>{col=b.dataset.c;document.querySelectorAll('#csTabs button').forEach(x=>x.classList.toggle('on',x===b));const v=parseInt($('csId').value,10);if(v>0)show(v)});
-let started=false;const io=new IntersectionObserver(es=>{if(!started&&es.some(e=>e.isIntersecting)){started=true;show(207577);io.disconnect()}},{rootMargin:'400px'});io.observe($('cardsec'));
+let started=true;{const r=1+Math.floor(Math.random()*sup.genesis);$('csId').value=r;show(r)}
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{if(started){const v=parseInt($('csId').value,10);if(v>0)show(v)}}));
 })();
 </script>
