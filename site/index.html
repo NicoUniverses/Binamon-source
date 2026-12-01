@@ -141,6 +141,7 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] .eyebrow{letter-spacing:.08em}
     <li><a href="#story" data-i="nav2">Story</a></li>
     <li><a href="#games" data-i="nav3">Games</a></li>
     <li><a href="#gallery" data-i="nav4">Gallery</a></li>
+    <li><a href="/cards" data-i="navC">Cards</a></li>
     <li><a href="#dao">DAO</a></li>
     <li><a href="#blog">Blog</a></li>
   </ul>
@@ -156,6 +157,7 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] .eyebrow{letter-spacing:.08em}
     <p data-i="heroP">A metaverse of digital monsters born on BNB Smart Chain in June 2021. Three games, half a million NFT creatures, Binance NFT lands and a global community on Twitter, Discord, Telegram and YouTube. The game is over — this is its memory.</p>
     <div class="btns">
       <a class="btn primary" href="#film">▶ <span data-i="watch">Watch what it was</span></a>
+      <a class="btn" href="/cards" data-i="toCards">🔎 Look up a card by ID</a>
       <a class="btn" href="#dao" data-i="toDao">Read the DAO handover</a>
     </div>
   </div>
@@ -216,6 +218,11 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] .eyebrow{letter-spacing:.08em}
       <article class="card"><img src="/img/lands-banner.webp" alt="Binamon Lands" loading="lazy" style="object-fit:cover"><div class="in"><span class="tag">Binance NFT</span><h3>Binamon Lands</h3><p data-i="g4">Be a landlord: earn passive income every time a Binamon is defeated in your territory. Launched with Binance NFT as “Binamon Forest Lands”.</p><div class="links"><a href="https://www.youtube.com/watch?v=qD4w_9diRcg" target="_blank" rel="noopener" data-i="lLv">Lands video ↗</a></div></div></article>
     </div>
 
+    <div class="apk" style="border-color:#ebab0099">
+      <div class="ic" style="background:var(--gold)"><svg viewBox="0 0 24 24" fill="#140f00"><path d="M4 3h11l5 5v13H4zM14 4v5h5"/></svg></div>
+      <div class="tx"><h3 data-i="cxH">Card Explorer · Genesis, Z1 &amp; Energy</h3><p data-i="cxP">Enter any card ID and see its stats read live from the original contracts on BNB Smart Chain, with its animated art from IPFS. 209,876 Genesis, 158,931 Z1 and 131,019 Energy cards.</p></div>
+      <a class="btn primary" href="/cards" data-i="cxB">Open the explorer →</a>
+    </div>
     <div class="apk" id="apk">
       <div class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.65-.38l-1.86 3.22a11.4 11.4 0 00-9.86 0L5.21 5.92a.38.38 0 00-.65.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg></div>
       <div class="tx"><h3 data-i="apkH">Binamon Runner for Android</h3><p data-i="apkP">Version 1.0 · com.Binamon.Runner · 217 MB · Android 5.0+. The game servers are offline, so it is kept as a collector’s piece.</p><small data-i="apkS">The app is no longer on Google Play. Archived copy hosted by a third-party APK mirror.</small></div>
@@ -369,6 +376,7 @@ document.querySelectorAll('.gal img,.comic img').forEach(i=>i.addEventListener('
 lb.addEventListener('click',()=>lb.classList.remove('on'));
 // i18n EN/ES
 const ES={
+navC:"Cartas",toCards:"🔎 Buscar una carta por ID",cxH:"Explorador de cartas · Genesis, Z1 y Energy",cxP:"Ingresá el ID de cualquier carta y mirá sus estadísticas leídas en vivo desde los contratos originales en BNB Smart Chain, con su arte animado desde IPFS. 209.876 Genesis, 158.931 Z1 y 131.019 Energy.",cxB:"Abrir el explorador →",
 filmCap:"Binamon Firewars — Tráiler oficial <small>“Open Your Mind” · Unreal Engine</small>",
 lGp:"Gameplay ↗",lTr:"Tráiler ↗",lFg:"Primer gameplay ↗",lTe:"Teaser ↗",lLv:"Video de Lands ↗",apkH:"Binamon Runner para Android",
 fc0:"Arena · Alien",fc1:"Unicornio de Luz · NFT",fc2:"Dragón · cinemática",fc3:"Aragons · seis elementos",fc4:"Arena · cañón",fc5:"Unicornio Psíquico · NFT",fc6:"Arena · atardecer",fc7:"Arena · tormenta",fcM:"Merchandising",
@@ -412,6 +420,7 @@ ft:"Binamon Ltd · 2021–2023. Hoy una DAO de la comunidad.<br>Coleccioná mons
 tm:"Esta es una página de archivo. Aquí no se ofrecen ni venden tokens ni NFT de Binamon, y nada de lo que dice es consejo financiero. Los canales de Telegram y Discord ya no son oficiales."
 };
 const ZH={
+navC:"卡牌",toCards:"🔎 按 ID 查询卡牌",cxH:"卡牌浏览器 · Genesis、Z1 与 Energy",cxP:"输入任意卡牌 ID，即可查看实时读取自 BNB 智能链原始合约的属性，以及来自 IPFS 的动态作品。共 209,876 张 Genesis、158,931 张 Z1 和 131,019 张 Energy。",cxB:"打开浏览器 →",
 nav1:"影片",nav2:"历程",nav3:"游戏",nav4:"图库",
 badge:"2021 – 2023 · 现已交由社区 DAO",
 heroP:"2021 年 6 月诞生于 BNB 智能链的数字怪兽元宇宙。三款游戏、五十万只 NFT 生物、Binance NFT 上的土地，以及遍布 Twitter、Discord、Telegram 和 YouTube 的全球社区。游戏已经落幕——这里是它的记忆。",
