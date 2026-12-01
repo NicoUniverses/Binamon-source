@@ -130,6 +130,21 @@ footer h4{color:var(--ink);font:600 .8rem Inter;letter-spacing:.14em;text-transf
 [data-es]{}
 html[lang=zh-Hans] body,html[lang=zh-Hans] h1,html[lang=zh-Hans] h2,html[lang=zh-Hans] h3,html[lang=zh-Hans] .quote,html[lang=zh-Hans] .post b,html[lang=zh-Hans] .film .yt .cap{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
 html[lang=zh-Hans] h1,html[lang=zh-Hans] .eyebrow{letter-spacing:.08em}
+.cs-tabs{display:flex;gap:8px;margin:26px 0 12px;flex-wrap:wrap}
+.cs-tabs button{border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:600 .92rem Inter;padding:10px 18px;border-radius:12px;cursor:pointer}
+.cs-tabs button.on{background:var(--gold);color:#140f00;border-color:var(--gold)}
+.cs-form{display:flex;gap:10px;flex-wrap:wrap}
+.cs-form input{flex:1;min-width:180px;max-width:320px;background:#0f0d16;border:1px solid var(--line);border-radius:12px;color:var(--ink);font:600 1.15rem Inter;padding:13px 16px;outline:none}
+.cs-form input:focus{border-color:var(--gold)}
+.cs-grid{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:40px;margin-top:30px;align-items:start}
+@media(max-width:800px){.cs-grid{grid-template-columns:1fr}}
+.cs-card{width:100%;max-width:380px;margin:0 auto}
+.cs-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cs-stats div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.cs-stats span{display:block;color:var(--mute);font:600 .72rem Inter;letter-spacing:.14em;text-transform:uppercase}
+.cs-stats b{font:700 1.45rem Fredoka}
+.cs-stats .w{grid-column:1/-1}.cs-stats code{font-size:.82rem;word-break:break-all}
+.cs-msg{color:var(--mute);padding:20px 0}
 </style>
 </head>
 <body>
@@ -141,8 +156,8 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] .eyebrow{letter-spacing:.08em}
     <li><a href="#story" data-i="nav2">Story</a></li>
     <li><a href="#games" data-i="nav3">Games</a></li>
     <li><a href="#gallery" data-i="nav4">Gallery</a></li>
+    <li><a href="#cardsec" data-i="navC">Cards</a></li>
     <li><a href="/market" data-i="navM">Collection</a></li>
-    <li><a href="/cards" data-i="navC">Cards</a></li>
     <li><a href="#dao">DAO</a></li>
     <li><a href="#blog">Blog</a></li>
   </ul>
@@ -229,6 +244,23 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] .eyebrow{letter-spacing:.08em}
       <div class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.65-.38l-1.86 3.22a11.4 11.4 0 00-9.86 0L5.21 5.92a.38.38 0 00-.65.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg></div>
       <div class="tx"><h3 data-i="apkH">Binamon Runner for Android</h3><p data-i="apkP">Version 1.0 · com.Binamon.Runner · 217 MB · Android 5.0+. The game servers are offline, so it is kept as a collector’s piece.</p><small data-i="apkS">The app is no longer on Google Play. Archived copy hosted by a third-party APK mirror.</small></div>
       <a class="btn primary" href="https://apkcombo.com/binamon-runner/com.Binamon.Runner/" target="_blank" rel="noopener" data-i="apkB">Download APK ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="cardsec">
+  <div class="wrap">
+    <div class="eyebrow" data-i="csE">Genesis · Z1 · Energy</div>
+    <h2 data-i="csH">See any <span>card</span></h2>
+    <p class="lead" data-i="csP">Enter a card ID. Its stats are read live from the original contracts on BNB Smart Chain and it is shown with the original 2021 card design and animated art.</p>
+    <div class="cs-tabs" id="csTabs"><button data-c="genesis" class="on">Genesis</button><button data-c="z1">Z1</button><button data-c="energy">Energy</button></div>
+    <form id="csForm" class="cs-form"><input id="csId" type="number" min="1" value="207577" inputmode="numeric" required><button class="btn primary" type="submit" data-i="csGo">Show card</button><button class="btn" type="button" id="csRnd" data-i="csRnd">🎲 Random</button></form>
+    <div class="cs-grid">
+      <div id="csCard" class="cs-card"></div>
+      <div>
+        <div class="cs-stats" id="csStats"></div>
+        <div class="btns"><a class="btn" id="csFull" href="/cards?c=genesis&id=207577" data-i="csFull">Open in the card explorer →</a><a class="btn" href="/market" data-i="cxM">Browse the collection →</a></div>
+      </div>
     </div>
   </div>
 </section>
@@ -378,6 +410,7 @@ document.querySelectorAll('.gal img,.comic img').forEach(i=>i.addEventListener('
 lb.addEventListener('click',()=>lb.classList.remove('on'));
 // i18n EN/ES
 const ES={
+csE:"Genesis · Z1 · Energy",csH:"Mirá cualquier <span>carta</span>",csP:"Ingresá el ID de una carta. Sus estadísticas se leen en vivo desde los contratos originales en BNB Smart Chain y se muestra con el diseño de carta original de 2021 y su arte animado.",csGo:"Ver carta",csRnd:"🎲 Al azar",csFull:"Abrir en el explorador de cartas →",
 navM:"Colección",cxM:"Ver la colección →",
 navC:"Cartas",toCards:"🔎 Buscar una carta por ID",cxH:"Explorador de cartas · Genesis, Z1 y Energy",cxP:"Ingresá el ID de cualquier carta y mirá sus estadísticas leídas en vivo desde los contratos originales en BNB Smart Chain, con su arte animado desde IPFS. 209.876 Genesis, 158.931 Z1 y 131.019 Energy.",cxB:"Abrir el explorador →",
 filmCap:"Binamon Firewars — Tráiler oficial <small>“Open Your Mind” · Unreal Engine</small>",
@@ -423,6 +456,7 @@ ft:"Binamon Ltd · 2021–2023. Hoy una DAO de la comunidad.<br>Coleccioná mons
 tm:"Esta es una página de archivo. Aquí no se ofrecen ni venden tokens ni NFT de Binamon, y nada de lo que dice es consejo financiero. Los canales de Telegram y Discord ya no son oficiales."
 };
 const ZH={
+csE:"Genesis · Z1 · Energy",csH:"查看任意 <span>卡牌</span>",csP:"输入卡牌 ID。属性实时读取自 BNB 智能链上的原始合约，并以 2021 年原版卡牌设计和动态作品展示。",csGo:"查看卡牌",csRnd:"🎲 随机",csFull:"在卡牌浏览器中打开 →",
 navM:"收藏",cxM:"浏览收藏 →",
 navC:"卡牌",toCards:"🔎 按 ID 查询卡牌",cxH:"卡牌浏览器 · Genesis、Z1 与 Energy",cxP:"输入任意卡牌 ID，即可查看实时读取自 BNB 智能链原始合约的属性，以及来自 IPFS 的动态作品。共 209,876 张 Genesis、158,931 张 Z1 和 131,019 张 Energy。",cxB:"打开浏览器 →",
 nav1:"影片",nav2:"历程",nav3:"游戏",nav4:"图库",
@@ -476,6 +510,45 @@ function setLang(l){
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 let pref='en';try{const nl=(navigator.language||'').toLowerCase();pref=localStorage.getItem('bmon-lang')||(nl.startsWith('es')?'es':nl.startsWith('zh')?'zh':'en')}catch(e){}
 if(pref!=='en')setLang(pref);
+</script>
+<script src="/js/qrcode.js"></script>
+<script src="/js/card.js"></script>
+<script>
+(function(){
+const COL={genesis:'0x39F742ba717F6203e081fBC0418FA60F1e245Ea1',z1:'0x9678A9b37738cc5c6cF1Df39CA9Fe4590EBe015c',energy:'0x425D23145F19bd5Ef64992bcd1e72c8eA8921C9C'};
+const RPC=['https://bsc-dataseed.binance.org/','https://bsc-dataseed1.defibit.io/','https://bsc-dataseed1.ninicoin.io/','https://bsc-rpc.publicnode.com'];
+const pad=n=>BigInt(n).toString(16).padStart(64,'0');
+async function call(to,data){let e;for(const u of RPC){try{const r=await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_call',params:[{to,data},'latest']})});const j=await r.json();if(j.error)throw new Error(j.error.message);return j.result}catch(x){e=x}}throw e}
+const W=(h,i)=>BigInt('0x'+h.slice(i*64,i*64+64));
+const S=(h,o)=>{const b=Number(o)/32,l=Number(W(h,b));try{return decodeURIComponent(h.slice((b+1)*64,(b+1)*64+l*2).replace(/../g,'%$&'))}catch(e){return ''}};
+const dec=r=>{const h=r.slice(2),a=h.slice(Number(W(h,0))/32*64),b=h.slice(Number(W(h,1))/32*64);return{type:Number(W(a,0)),attack:Number(W(a,1)),hornpower:Number(W(a,2)),element:S(a,W(a,3)),class:Number(W(b,0)),hash:S(b,W(b,1)),name:S(b,W(b,2))}};
+const L=()=>document.documentElement.lang.slice(0,2);
+const TX={en:{el:'Element',cl:'Class',atk:'Attack',hp:'Horn power',pw:'Power',ty:'Type',own:'Owner (on-chain)',read:'Reading the blockchain…',nf:'No card with that ID in this collection.',Fire:'Fire',Water:'Water',Forest:'Forest',Light:'Light',Psiquic:'Psychic',Quantum:'Quantum'},
+es:{el:'Elemento',cl:'Clase',atk:'Ataque',hp:'Poder del cuerno',pw:'Poder',ty:'Tipo',own:'Dueño (on-chain)',read:'Leyendo la blockchain…',nf:'No hay ninguna carta con ese ID en esta colección.',Fire:'Fuego',Water:'Agua',Forest:'Bosque',Light:'Luz',Psiquic:'Psíquico',Quantum:'Cuántico'},
+zh:{el:'元素',cl:'等级',atk:'攻击',hp:'角之力',pw:'战力',ty:'类型',own:'持有者（链上）',read:'正在读取区块链…',nf:'该系列中没有此 ID 的卡牌。',Fire:'火',Water:'水',Forest:'森林',Light:'光',Psiquic:'灵能',Quantum:'量子'}};
+const T=k=>(TX[L()]||TX.en)[k]||k;
+let col='genesis',sup={genesis:209876,z1:158931,energy:131019};
+const $=id=>document.getElementById(id);
+async function show(id){
+  $('csStats').innerHTML=`<div class="w cs-msg">${T('read')}</div>`;
+  try{
+    const [d,o]=await Promise.all([call(COL[col],'0xfc314e31'+pad(id)),call(COL[col],'0x6352211e'+pad(id)).catch(()=>null)]);
+    if(!d||d==='0x')throw 0;
+    const x=dec(d),en=col==='energy',own=o?'0x'+o.slice(-40):null;
+    $('csCard').innerHTML='';
+    $('csCard').appendChild(BinamonCard({id,name:x.name,element:x.element,class:x.class,attack:en?null:x.attack,hornpower:x.hornpower,hash:x.hash,contract:COL[col],kind:col,poster:'/img/types/'+x.hash+'.webp'}));
+    $('csStats').innerHTML=`<div><span>${T('el')}</span><b>${T(x.element)}</b></div><div><span>${T('cl')}</span><b>${x.class}</b></div>`+
+      (en?'':`<div><span>${T('atk')}</span><b>${x.attack}</b></div><div><span>${T('hp')}</span><b>${x.hornpower}</b></div><div><span>${T('pw')}</span><b>${BinamonCard.power(x).toLocaleString()}</b></div>`)+
+      `<div><span>${T('ty')}</span><b>${x.type}</b></div><div class="w"><span>${T('own')}</span><code>${own?`<a href="https://bscscan.com/address/${own}" target="_blank" rel="noopener">${own}</a>`:'—'}</code></div>`;
+    $('csFull').href=`/cards?c=${col}&id=${id}`;
+  }catch(e){$('csStats').innerHTML=`<div class="w cs-msg">${T('nf')}</div>`}
+}
+$('csForm').onsubmit=e=>{e.preventDefault();const v=parseInt($('csId').value,10);if(v>0)show(v)};
+$('csRnd').onclick=()=>{const v=1+Math.floor(Math.random()*sup[col]);$('csId').value=v;show(v)};
+document.querySelectorAll('#csTabs button').forEach(b=>b.onclick=()=>{col=b.dataset.c;document.querySelectorAll('#csTabs button').forEach(x=>x.classList.toggle('on',x===b));const v=parseInt($('csId').value,10);if(v>0)show(v)});
+let started=false;const io=new IntersectionObserver(es=>{if(!started&&es.some(e=>e.isIntersecting)){started=true;show(207577);io.disconnect()}},{rootMargin:'400px'});io.observe($('cardsec'));
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{if(started){const v=parseInt($('csId').value,10);if(v>0)show(v)}}));
+})();
 </script>
 </body>
 </html>
