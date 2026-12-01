@@ -1,0 +1,22 @@
+name: Fetch original UI assets
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/fetch-ui.mjs', '.github/workflows/fetch-ui.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/fetch-ui.mjs
+      - run: |
+          git config user.name "binamon-index-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/img/ui
+          git diff --cached --quiet || git commit -m "assets: original marketplace element icons"
+          git pull --rebase -q && git push
