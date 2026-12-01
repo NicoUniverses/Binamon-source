@@ -17,8 +17,8 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: node scripts/posters.mjs
       - run: |
-          git config user.name "binamon-index-bot"
-          git config user.email "actions@users.noreply.github.com"
+          git config user.name "Nicolás E. Veiga Palacios"
+          git config user.email "acronick@gmail.com"
           git add site/img/types
           git diff --cached --quiet || git commit -m "assets: regenerate art posters (representative frames)"
           git pull --rebase -q && git push

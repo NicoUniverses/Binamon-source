@@ -15,8 +15,8 @@ jobs:
         with: { node-version: 20 }
       - run: node scripts/fetch-ui.mjs
       - run: |
-          git config user.name "binamon-index-bot"
-          git config user.email "actions@users.noreply.github.com"
+          git config user.name "Nicolás E. Veiga Palacios"
+          git config user.email "acronick@gmail.com"
           git add site/img/ui
           git diff --cached --quiet || git commit -m "assets: original marketplace element icons"
           git pull --rebase -q && git push

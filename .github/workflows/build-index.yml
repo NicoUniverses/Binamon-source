@@ -18,8 +18,8 @@ jobs:
       - run: node scripts/build-index.mjs
       - name: Commit index
         run: |
-          git config user.name "binamon-index-bot"
-          git config user.email "actions@users.noreply.github.com"
+          git config user.name "Nicolás E. Veiga Palacios"
+          git config user.email "acronick@gmail.com"
           git add site/data site/img/types
           git diff --cached --quiet || git commit -m "data: rebuild card index and type posters"
           git pull --rebase -q && git push
