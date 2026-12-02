@@ -116,7 +116,7 @@ async function loadMeta(){META=await (await fetch('/data/types.json',{cache:'no-
 async function loadCol(c){if(!DATA[c]){const b=await (await fetch('/data/'+c+'.bin')).arrayBuffer();DATA[c]=new Uint8Array(b)}return DATA[c]}
 function buildFilters(){
   const types=META.collections[col].types;
-  $('fEl').innerHTML=EL.map(e=>`<button data-e="${e}" style="--ec:${EC[e][0]}" class="${st.el.has(e)?'on':''}"><i></i>${t('el_'+e)}</button>`).join('');
+  $('fEl').innerHTML=EL.map(e=>`<button data-e="${e}" style="--ec:${EC[e][0]}" class="${st.el.has(e)?'on':''}"><img src="/img/ui/el-${e.toLowerCase()}.png" alt="" style="width:18px;height:18px" onerror="this.outerHTML='<i></i>'">${t('el_'+e)}</button>`).join('');
   $('fEl').querySelectorAll('button').forEach(b=>b.onclick=()=>{const e=b.dataset.e;st.el.has(e)?st.el.delete(e):st.el.add(e);b.classList.toggle('on');apply()});
   const names=[...new Set(types.map(x=>x.name))];
   $('fSp').innerHTML=`<option value="">${t('all')}</option>`+names.map(n=>`<option ${st.sp===n?'selected':''}>${n}</option>`).join('');
