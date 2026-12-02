@@ -67,11 +67,12 @@ section p{color:var(--mute);max-width:720px}
 .sp b{display:block;font:600 1.05rem Fredoka}.sp small{color:var(--mute)}
 footer{border-top:1px solid var(--line);padding:30px 0;color:#7d7689;font-size:.82rem}
 </style>
+<link rel="stylesheet" href="/css/icons.css">
 </head>
 <body>
 <nav>
   <a href="/"><img src="/img/logo.png" alt="Binamon"></a>
-  <div class="r"><a href="/" data-i="back">← Back to Binamon</a><a href="/market" data-i="coll">Collection</a>
+  <div class="r"><a href="/" data-i="back" data-ic="back">← Back to Binamon</a><a href="/market" data-i="coll" data-ic="cards">Collection</a>
   <div class="lang"><button data-l="en" class="on">EN</button><button data-l="es">ES</button><button data-l="zh">中文</button></div></div>
 </nav>
 
@@ -82,14 +83,14 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#7d7689;font-size:.
 </header>
 
 <div class="tabs" id="tabs">
-  <button data-c="genesis" class="on">Genesis <small id="n-genesis"></small></button>
-  <button data-c="z1">Z1 <small id="n-z1"></small></button>
-  <button data-c="energy">Energy <small id="n-energy"></small></button>
+  <button data-c="genesis" class="on" data-ic="gem">Genesis <small id="n-genesis"></small></button>
+  <button data-c="z1" data-ic="crystal">Z1 <small id="n-z1"></small></button>
+  <button data-c="energy" data-ic="bolt">Energy <small id="n-energy"></small></button>
 </div>
 <form id="f">
   <input id="id" type="number" min="1" inputmode="numeric" placeholder="ID — e.g. 1" required>
-  <button class="btn p" type="submit" data-i="show">Show card</button>
-  <button class="btn" type="button" id="rnd" data-i="rnd">🎲 Random</button>
+  <button class="btn p" type="submit" data-i="show" data-ic="search">Show card</button>
+  <button class="btn" type="button" id="rnd" data-i="rnd" data-ic="dice">Random</button>
 </form>
 <div class="msg" id="msg"></div>
 
@@ -189,9 +190,9 @@ async function show(id){
     $('bAtk').style.width=Math.min(100,x.attack/12*100)+'%';$('bHp').style.width=Math.min(100,x.hornpower/12*100)+'%';
     $('sSup').textContent=(supply[col]||0).toLocaleString();
     const own=o?'0x'+o.slice(-40):null;
-    $('sOwn').innerHTML=own?`<a href="https://bscscan.com/address/${own}" target="_blank" rel="noopener">${own}</a>`:'—';
+    $('sOwn').innerHTML=own?`<a href="https://bscscan.com/address/${own}" target="_blank" rel="noopener" data-ic="link">${own}</a>`:'—';
     $('sHash').innerHTML=`<a href="${GW[0]+x.hash}" target="_blank" rel="noopener">${x.hash}</a>`;
-    $('links').innerHTML=`<a href="https://bscscan.com/nft/${c.addr}/${id}" target="_blank" rel="noopener">BscScan ↗</a><a href="${GW[0]+x.hash}" target="_blank" rel="noopener">${t('openArt')} ↗</a>`;
+    $('links').innerHTML=`<a href="https://bscscan.com/nft/${c.addr}/${id}" target="_blank" rel="noopener" data-ic="link">BscScan ↗</a><a href="${GW[0]+x.hash}" target="_blank" rel="noopener">${t('openArt')} ↗</a>`;
     history.replaceState(null,'',`?c=${col}&id=${id}`);
   }catch(err){$('msg').className='msg err';$('msg').textContent=t('notFound')}
 }
@@ -227,9 +228,9 @@ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{col=b.datase
 
 // i18n
 const D={
-en:{coll:"Collection",back:"← Back to Binamon",h1:"Card <span>Explorer</span>",intro:"Enter the ID of any Binamon NFT. Its stats are read live from the original smart contracts on BNB Smart Chain, and its art is loaded from IPFS, exactly as it was minted.",show:"Show card",rnd:"🎲 Random",loadArt:"Loading art from IPFS…",loadArtT:"Loading art from IPFS…",element:"Element",class:"Class",attack:"Attack",horn:"Horn power",type:"Type",supply:"Collection supply",owner:"Owner (on-chain)",spH:"All <span>species</span>",spP:"Every type registered in the contract. Click one to see its art.",loadingTypes:"Loading types from the blockchain…",foot:"Read-only explorer. Nothing is bought, sold or signed on this page. Data: BNB Smart Chain public RPC · Art: IPFS.",reading:"Reading the blockchain…",notFound:"No card with that ID in this collection.",noArt:"The art could not be loaded from IPFS right now.",openArt:"Open art",rpcErr:"Could not reach the blockchain. Try again in a moment.",el_Fire:"Fire",el_Water:"Water",el_Forest:"Forest",el_Light:"Light",el_Psiquic:"Psychic",el_Quantum:"Quantum"},
-es:{coll:"Colección",back:"← Volver a Binamon",h1:"Explorador de <span>cartas</span>",intro:"Ingresá el ID de cualquier NFT de Binamon. Las estadísticas se leen en vivo desde los contratos originales en BNB Smart Chain y el arte se carga desde IPFS, tal como fue acuñado.",show:"Ver carta",rnd:"🎲 Al azar",loadArt:"Cargando el arte desde IPFS…",loadArtT:"Cargando el arte desde IPFS…",element:"Elemento",class:"Clase",attack:"Ataque",horn:"Poder del cuerno",type:"Tipo",supply:"Total de la colección",owner:"Dueño (on-chain)",spH:"Todas las <span>especies</span>",spP:"Todos los tipos registrados en el contrato. Hacé clic en uno para ver su arte.",loadingTypes:"Cargando los tipos desde la blockchain…",foot:"Explorador de solo lectura. En esta página no se compra, vende ni firma nada. Datos: RPC público de BNB Smart Chain · Arte: IPFS.",reading:"Leyendo la blockchain…",notFound:"No hay ninguna carta con ese ID en esta colección.",noArt:"No se pudo cargar el arte desde IPFS en este momento.",openArt:"Abrir arte",rpcErr:"No se pudo conectar con la blockchain. Probá de nuevo en un momento.",el_Fire:"Fuego",el_Water:"Agua",el_Forest:"Bosque",el_Light:"Luz",el_Psiquic:"Psíquico",el_Quantum:"Cuántico"},
-zh:{coll:"收藏",back:"← 返回 Binamon",h1:"卡牌 <span>浏览器</span>",intro:"输入任意 Binamon NFT 的 ID。属性数据实时读取自 BNB 智能链上的原始智能合约，艺术作品则从 IPFS 加载，与铸造时完全一致。",show:"查看卡牌",rnd:"🎲 随机",loadArt:"正在从 IPFS 加载作品…",loadArtT:"正在从 IPFS 加载作品…",element:"元素",class:"等级",attack:"攻击",horn:"角之力",type:"类型",supply:"系列总量",owner:"持有者（链上）",spH:"全部 <span>物种</span>",spP:"合约中登记的所有类型。点击即可查看其作品。",loadingTypes:"正在从区块链加载类型…",foot:"只读浏览器。本页面不进行任何购买、出售或签名操作。数据：BNB 智能链公共 RPC · 作品：IPFS。",reading:"正在读取区块链…",notFound:"该系列中没有此 ID 的卡牌。",noArt:"暂时无法从 IPFS 加载作品。",openArt:"打开作品",rpcErr:"无法连接区块链，请稍后再试。",el_Fire:"火",el_Water:"水",el_Forest:"森林",el_Light:"光",el_Psiquic:"灵能",el_Quantum:"量子"}
+en:{coll:"Collection",back:"← Back to Binamon",h1:"Card <span>Explorer</span>",intro:"Enter the ID of any Binamon NFT. Its stats are read live from the original smart contracts on BNB Smart Chain, and its art is loaded from IPFS, exactly as it was minted.",show:"Show card",rnd:"Random",loadArt:"Loading art from IPFS…",loadArtT:"Loading art from IPFS…",element:"Element",class:"Class",attack:"Attack",horn:"Horn power",type:"Type",supply:"Collection supply",owner:"Owner (on-chain)",spH:"All <span>species</span>",spP:"Every type registered in the contract. Click one to see its art.",loadingTypes:"Loading types from the blockchain…",foot:"Read-only explorer. Nothing is bought, sold or signed on this page. Data: BNB Smart Chain public RPC · Art: IPFS.",reading:"Reading the blockchain…",notFound:"No card with that ID in this collection.",noArt:"The art could not be loaded from IPFS right now.",openArt:"Open art",rpcErr:"Could not reach the blockchain. Try again in a moment.",el_Fire:"Fire",el_Water:"Water",el_Forest:"Forest",el_Light:"Light",el_Psiquic:"Psychic",el_Quantum:"Quantum"},
+es:{coll:"Colección",back:"← Volver a Binamon",h1:"Explorador de <span>cartas</span>",intro:"Ingresá el ID de cualquier NFT de Binamon. Las estadísticas se leen en vivo desde los contratos originales en BNB Smart Chain y el arte se carga desde IPFS, tal como fue acuñado.",show:"Ver carta",rnd:"Al azar",loadArt:"Cargando el arte desde IPFS…",loadArtT:"Cargando el arte desde IPFS…",element:"Elemento",class:"Clase",attack:"Ataque",horn:"Poder del cuerno",type:"Tipo",supply:"Total de la colección",owner:"Dueño (on-chain)",spH:"Todas las <span>especies</span>",spP:"Todos los tipos registrados en el contrato. Hacé clic en uno para ver su arte.",loadingTypes:"Cargando los tipos desde la blockchain…",foot:"Explorador de solo lectura. En esta página no se compra, vende ni firma nada. Datos: RPC público de BNB Smart Chain · Arte: IPFS.",reading:"Leyendo la blockchain…",notFound:"No hay ninguna carta con ese ID en esta colección.",noArt:"No se pudo cargar el arte desde IPFS en este momento.",openArt:"Abrir arte",rpcErr:"No se pudo conectar con la blockchain. Probá de nuevo en un momento.",el_Fire:"Fuego",el_Water:"Agua",el_Forest:"Bosque",el_Light:"Luz",el_Psiquic:"Psíquico",el_Quantum:"Cuántico"},
+zh:{coll:"收藏",back:"← 返回 Binamon",h1:"卡牌 <span>浏览器</span>",intro:"输入任意 Binamon NFT 的 ID。属性数据实时读取自 BNB 智能链上的原始智能合约，艺术作品则从 IPFS 加载，与铸造时完全一致。",show:"查看卡牌",rnd:"随机",loadArt:"正在从 IPFS 加载作品…",loadArtT:"正在从 IPFS 加载作品…",element:"元素",class:"等级",attack:"攻击",horn:"角之力",type:"类型",supply:"系列总量",owner:"持有者（链上）",spH:"全部 <span>物种</span>",spP:"合约中登记的所有类型。点击即可查看其作品。",loadingTypes:"正在从区块链加载类型…",foot:"只读浏览器。本页面不进行任何购买、出售或签名操作。数据：BNB 智能链公共 RPC · 作品：IPFS。",reading:"正在读取区块链…",notFound:"该系列中没有此 ID 的卡牌。",noArt:"暂时无法从 IPFS 加载作品。",openArt:"打开作品",rpcErr:"无法连接区块链，请稍后再试。",el_Fire:"火",el_Water:"水",el_Forest:"森林",el_Light:"光",el_Psiquic:"灵能",el_Quantum:"量子"}
 };
 function setLang(l){I=D[l];document.documentElement.lang=l==='zh'?'zh-Hans':l;
   document.querySelectorAll('[data-i]').forEach(e=>{const v=I[e.dataset.i];if(v)e.innerHTML=v});

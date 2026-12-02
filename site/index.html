@@ -157,20 +157,21 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] .eyebrow{letter-spacing:.08em}
 .cp-rail::-webkit-scrollbar{height:8px}.cp-rail::-webkit-scrollbar-thumb{background:#2a2635;border-radius:8px}
 .sl{display:grid;grid-template-columns:repeat(2,minmax(0,420px));gap:20px;margin-top:30px}.sl img{border-radius:12px;border:1px solid var(--line);cursor:zoom-in;box-shadow:0 20px 50px -20px #000}@media(max-width:700px){.sl{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="/css/icons.css">
 </head>
 <body>
 
 <nav>
   <a class="brand" href="#top"><img src="/img/logo.png" alt="Binamon"></a>
   <ul>
-    <li><a href="#film" data-i="nav1">Film</a></li>
-    <li><a href="#story" data-i="nav2">Story</a></li>
-    <li><a href="#games" data-i="nav3">Games</a></li>
-    <li><a href="#gallery" data-i="nav4">Gallery</a></li>
-    <li><a href="#cardsec" data-i="navC">Cards</a></li>
-    <li><a href="/market" data-i="navM">Collection</a></li>
-    <li><a href="#dao">DAO</a></li>
-    <li><a href="#blog">Blog</a></li>
+    <li><a href="#film" data-i="nav1" data-ic="film">Film</a></li>
+    <li><a href="#story" data-i="nav2" data-ic="scroll">Story</a></li>
+    <li><a href="#games" data-i="nav3" data-ic="gamepad">Games</a></li>
+    <li><a href="#gallery" data-i="nav4" data-ic="image">Gallery</a></li>
+    <li><a href="#cardsec" data-i="navC" data-ic="card">Cards</a></li>
+    <li><a href="/market" data-i="navM" data-ic="cards">Collection</a></li>
+    <li><a href="#dao" data-ic="crown">DAO</a></li>
+    <li><a href="#blog" data-ic="book">Blog</a></li>
   </ul>
   <div class="lang"><button data-l="en" class="on">EN</button><button data-l="es">ES</button><button data-l="zh">中文</button></div>
 </nav>
@@ -183,9 +184,9 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] .eyebrow{letter-spacing:.08em}
     <h1>Blockchain Monsters</h1>
     <p data-i="heroP">A metaverse of digital monsters born on BNB Smart Chain in June 2021. Three games, half a million NFT creatures and a global community on Twitter, Discord, Telegram and YouTube. The game is over — this is its memory.</p>
     <div class="btns">
-      <a class="btn primary" href="#film">▶ <span data-i="watch">Watch what it was</span></a>
-      <a class="btn" href="/market" data-i="toCards">🃏 See the full collection</a>
-      <a class="btn" href="#dao" data-i="toDao">Read the DAO handover</a>
+      <a class="btn primary" href="#film" data-ic="play"><span data-i="watch">Watch what it was</span></a>
+      <a class="btn" href="/market" data-i="toCards" data-ic="cards">See the full collection</a>
+      <a class="btn" href="#dao" data-i="toDao" data-ic="crown">Read the DAO handover</a>
     </div>
   </div>
 </header>
@@ -196,12 +197,12 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] .eyebrow{letter-spacing:.08em}
     <h2 data-i="numH">What the <span>Binaverse</span> became</h2>
     <p class="lead" data-i="numP">Game figures: cards minted on BNB Smart Chain and the play records published by Binamon at the time.</p>
     <div class="stats">
-      <div class="stat"><b>209,876</b><span data-i="s1">Genesis Binamons minted</span></div>
-      <div class="stat"><b>158,931</b><span data-i="s2">Z1 Binamons minted</span></div>
-      <div class="stat"><b>131,019</b><span data-i="s3">Energy cards minted</span></div>
-      <div class="stat"><b>3</b><span data-i="s4">games released: Runner, Firewars and the MOBA Arena</span></div>
-      <div class="stat"><b>80,000 h</b><span data-i="s7">of human play per day (Runner record)</span></div>
-      <div class="stat"><b>10,000+</b><span data-i="s8">Android downloads · 4.2★ on Google Play</span></div>
+      <div class="stat" data-ic="gem"><b>209,876</b><span data-i="s1">Genesis Binamons minted</span></div>
+      <div class="stat" data-ic="crystal"><b>158,931</b><span data-i="s2">Z1 Binamons minted</span></div>
+      <div class="stat" data-ic="bolt"><b>131,019</b><span data-i="s3">Energy cards minted</span></div>
+      <div class="stat" data-ic="gamepad"><b>3</b><span data-i="s4">games released: Runner, Firewars and the MOBA Arena</span></div>
+      <div class="stat" data-ic="clock"><b>80,000 h</b><span data-i="s7">of human play per day (Runner record)</span></div>
+      <div class="stat" data-ic="phone"><b>10,000+</b><span data-i="s8">Android downloads · 4.2★ on Google Play</span></div>
     </div>
   </div>
 </section>
@@ -220,13 +221,13 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] .eyebrow{letter-spacing:.08em}
     <div class="eyebrow" data-i="csE">Genesis · Z1 · Energy</div>
     <h2 data-i="csH">See any <span>card</span></h2>
     <p class="lead" data-i="csP">Enter a card ID. Its stats are read live from the original contracts on BNB Smart Chain and it is shown with the original 2021 card design and animated art.</p>
-    <div class="cs-tabs" id="csTabs"><button data-c="genesis" class="on">Genesis</button><button data-c="z1">Z1</button><button data-c="energy">Energy</button></div>
-    <form id="csForm" class="cs-form"><input id="csId" type="number" min="1" value="" inputmode="numeric" required><button class="btn primary" type="submit" data-i="csGo">Show card</button><button class="btn" type="button" id="csRnd" data-i="csRnd">🎲 Random</button></form>
+    <div class="cs-tabs" id="csTabs"><button data-c="genesis" class="on" data-ic="gem">Genesis</button><button data-c="z1" data-ic="crystal">Z1</button><button data-c="energy" data-ic="bolt">Energy</button></div>
+    <form id="csForm" class="cs-form"><input id="csId" type="number" min="1" value="" inputmode="numeric" required><button class="btn primary" type="submit" data-i="csGo" data-ic="search">Show card</button><button class="btn" type="button" id="csRnd" data-i="csRnd" data-ic="dice">Random</button></form>
     <div class="cs-grid">
       <div id="csCard" class="cs-card"></div>
       <div>
         <div class="cs-stats" id="csStats"></div>
-        <div class="btns"><a class="btn" id="csFull" href="/cards?c=genesis&id=207577" data-i="csFull">Open in the card explorer →</a><a class="btn" href="/market" data-i="cxM">Browse the collection →</a></div>
+        <div class="btns"><a class="btn" id="csFull" href="/cards?c=genesis&id=207577" data-i="csFull" data-ic="search">Open in the card explorer →</a><a class="btn" href="/market" data-i="cxM" data-ic="cards">Browse the collection →</a></div>
       </div>
     </div>
   </div>
@@ -239,7 +240,7 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] .eyebrow{letter-spacing:.08em}
     <p class="lead" data-i="cpP">A preview of the full collection indexed from BNB Smart Chain: the best card of every species in every element across Genesis, Z1 and Energy, plus the element mix of each set.</p>
     <div class="cp-sets" id="cpSets"></div>
     <div class="cp-rail" id="cpRail"><div class="cs-msg" data-i="cpLoad">Loading the collection…</div></div>
-    <div class="btns"><a class="btn primary" href="/market" data-i="cpAll">Browse the full collection →</a></div>
+    <div class="btns"><a class="btn primary" href="/market" data-i="cpAll" data-ic="cards">Browse the full collection →</a></div>
   </div>
 </section>
 
@@ -264,21 +265,21 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] .eyebrow{letter-spacing:.08em}
     <div class="eyebrow" data-i="gaE">The games</div>
     <h2 data-i="gaH">Three games, <span>one metaverse</span></h2>
     <div class="grid g2" style="margin-top:36px">
-      <article class="card"><img src="/img/demo-scene.webp" alt="Binamon Runner" loading="lazy"><div class="in"><span class="tag">PC · Android · 2021</span><h3>Binamon Runner</h3><p data-i="g1">Run, dodge and beat enemies with elemental combos. Daily score converted into Z1 tokens. More than 10,000 Android installs.</p><div class="links"><a href="#apk" data-i="getApk">Android APK ↓</a><a href="https://www.youtube.com/watch?v=jwMcG6QfQw4" target="_blank" rel="noopener" data-i="lGp">Gameplay ↗</a></div></div></article>
-      <article class="card"><img src="/img/arena-2.webp" alt="Binamon Firewars" loading="lazy"><div class="in"><span class="tag">PC · 2022</span><h3>Binamon Firewars</h3><p data-i="g2">Real-time multiplayer battles in several maps with a win-to-earn ticket economy: you earn BMON only by beating other players.</p><div class="links"><a href="https://www.youtube.com/watch?v=t3gGRG4xsJo" target="_blank" rel="noopener" data-i="lTr">Trailer ↗</a><a href="https://www.youtube.com/watch?v=P7-LDcFpuJg" target="_blank" rel="noopener" data-i="g2b">49-min match on Twitch ↗</a></div></div></article>
-      <article class="card"><img src="/img/arena-alien-2.webp" alt="Binamon MOBA Arena" loading="lazy"><div class="in"><span class="tag">AAA · Unreal Engine</span><h3>MOBA Arena</h3><p data-i="g3">The AAA multiplayer online battle arena: explore a 3D metaverse, battle, trade and level up your Binamons. Developed to an advanced stage before the pause.</p><div class="links"><a href="https://www.youtube.com/watch?v=UK6KqxyF8Tg" target="_blank" rel="noopener" data-i="lFg">First gameplay ↗</a><a href="https://www.youtube.com/watch?v=-K2N5_BSk8U" target="_blank" rel="noopener" data-i="lTe">Teaser ↗</a></div></div></article>
+      <article class="card"><img src="/img/demo-scene.webp" alt="Binamon Runner" loading="lazy"><div class="in"><span class="tag">PC · Android · 2021</span><h3>Binamon Runner</h3><p data-i="g1">Run, dodge and beat enemies with elemental combos. Daily score converted into Z1 tokens. More than 10,000 Android installs.</p><div class="links"><a href="#apk" data-i="getApk" data-ic="download">Android APK ↓</a><a href="https://www.youtube.com/watch?v=jwMcG6QfQw4" target="_blank" rel="noopener" data-i="lGp" data-ic="play">Gameplay ↗</a></div></div></article>
+      <article class="card"><img src="/img/arena-2.webp" alt="Binamon Firewars" loading="lazy"><div class="in"><span class="tag">PC · 2022</span><h3>Binamon Firewars</h3><p data-i="g2">Real-time multiplayer battles in several maps with a win-to-earn ticket economy: you earn BMON only by beating other players.</p><div class="links"><a href="https://www.youtube.com/watch?v=t3gGRG4xsJo" target="_blank" rel="noopener" data-i="lTr" data-ic="play">Trailer ↗</a><a href="https://www.youtube.com/watch?v=P7-LDcFpuJg" target="_blank" rel="noopener" data-i="g2b" data-ic="play">49-min match on Twitch ↗</a></div></div></article>
+      <article class="card"><img src="/img/arena-alien-2.webp" alt="Binamon MOBA Arena" loading="lazy"><div class="in"><span class="tag">AAA · Unreal Engine</span><h3>MOBA Arena</h3><p data-i="g3">The AAA multiplayer online battle arena: explore a 3D metaverse, battle, trade and level up your Binamons. Developed to an advanced stage before the pause.</p><div class="links"><a href="https://www.youtube.com/watch?v=UK6KqxyF8Tg" target="_blank" rel="noopener" data-i="lFg" data-ic="play">First gameplay ↗</a><a href="https://www.youtube.com/watch?v=-K2N5_BSk8U" target="_blank" rel="noopener" data-i="lTe" data-ic="play">Teaser ↗</a></div></div></article>
     </div>
 
     <div class="apk" style="border-color:#ebab0099">
       <div class="ic" style="background:var(--gold)"><svg viewBox="0 0 24 24" fill="#140f00"><path d="M4 3h11l5 5v13H4zM14 4v5h5"/></svg></div>
       <div class="tx"><h3 data-i="cxH">Card Explorer · Genesis, Z1 &amp; Energy</h3><p data-i="cxP">Enter any card ID and see its stats read live from the original contracts on BNB Smart Chain, with its animated art from IPFS. 209,876 Genesis, 158,931 Z1 and 131,019 Energy cards.</p></div>
-      <a class="btn primary" href="/cards" data-i="cxB">Open the explorer →</a>
-      <a class="btn" href="/market" data-i="cxM">Browse the collection →</a>
+      <a class="btn primary" href="/cards" data-i="cxB" data-ic="search">Open the explorer →</a>
+      <a class="btn" href="/market" data-i="cxM" data-ic="cards">Browse the collection →</a>
     </div>
     <div class="apk" id="apk">
       <div class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.65-.38l-1.86 3.22a11.4 11.4 0 00-9.86 0L5.21 5.92a.38.38 0 00-.65.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg></div>
       <div class="tx"><h3 data-i="apkH">Binamon Runner for Android</h3><p data-i="apkP">Version 1.0 · com.Binamon.Runner · 217 MB · Android 5.0+. The game servers are offline, so it is kept as a collector’s piece.</p><small data-i="apkS">The app is no longer on Google Play. Archived copy hosted by a third-party APK mirror.</small></div>
-      <a class="btn primary" href="https://apkcombo.com/binamon-runner/com.Binamon.Runner/" target="_blank" rel="noopener" data-i="apkB">Download APK ↗</a>
+      <a class="btn primary" href="https://apkcombo.com/binamon-runner/com.Binamon.Runner/" target="_blank" rel="noopener" data-i="apkB" data-ic="download">Download APK ↗</a>
     </div>
   </div>
 </section>
@@ -293,8 +294,8 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] .eyebrow{letter-spacing:.08em}
       <img src="/img/starloop-p2.webp" alt="Starloop Studios case study — Binamon, page 2" loading="lazy">
     </div>
     <div class="btns">
-      <a class="btn primary" href="https://starloopstudios.com/wp-content/uploads/2022/07/binamon.pdf" target="_blank" rel="noopener" data-i="slO">View on Starloop Studios ↗</a>
-      <a class="btn" href="/docs/starloop-binamon-case-study.pdf" target="_blank" rel="noopener" data-i="slB">Backup copy (PDF) ↓</a>
+      <a class="btn primary" href="https://starloopstudios.com/wp-content/uploads/2022/07/binamon.pdf" target="_blank" rel="noopener" data-i="slO" data-ic="link">View on Starloop Studios ↗</a>
+      <a class="btn" href="/docs/starloop-binamon-case-study.pdf" target="_blank" rel="noopener" data-i="slB" data-ic="download">Backup copy (PDF) ↓</a>
     </div>
   </div>
 </section>
@@ -359,7 +360,7 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] .eyebrow{letter-spacing:.08em}
       <div class="yt" data-id="B32_SA00oNY"><div class="play"></div><div class="cap" data-i="v7">Firewars Beta Season 1<small>100+ testers</small></div></div>
       <div class="yt" data-id="kzrJp800lmQ"><div class="play"></div><div class="cap" data-i="v8">The Hash of Our Love<small>Binamon original song</small></div></div>
     </div>
-    <div class="btns"><a class="btn" href="https://www.youtube.com/c/BINAMON" target="_blank" rel="noopener" data-i="ytAll">All videos on YouTube ↗</a></div>
+    <div class="btns"><a class="btn" href="https://www.youtube.com/c/BINAMON" target="_blank" rel="noopener" data-i="ytAll" data-ic="play">All videos on YouTube ↗</a></div>
   </div>
 </section>
 
@@ -371,16 +372,16 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] .eyebrow{letter-spacing:.08em}
     <p class="quote" data-i="daQ">“Our greatest pride would be to see that Binamon’s legacy continues.”</p>
     <p class="lead" data-i="daP2">Every token used to mint a Binamon NFT was burned by public, open-source contracts.</p>
     <div class="contracts">
-      <a href="https://bscscan.com/tx/0xb1597ae8ba9041c794eef88e38bbba5caecd9444dced9997c3aa7cad551465a4" target="_blank" rel="noopener"><span data-i="c0">Ownership renounced (tx)</span><code>0xb1597ae8…465a4</code></a>
-      <a href="https://bscscan.com/token/0x08ba0619b1e7A582E0BCe5BBE9843322C954C340" target="_blank" rel="noopener"><span data-i="c1">BMON token</span><code>0x08ba0619b1e7A582E0BCe5BBE9843322C954C340</code></a>
-      <a href="https://bscscan.com/address/0x39F742ba717F6203e081fBC0418FA60F1e245Ea1" target="_blank" rel="noopener"><span data-i="c2">BMONC · Genesis NFT / Booster</span><code>0x39F742ba717F6203e081fBC0418FA60F1e245Ea1</code></a>
-      <a href="https://bscscan.com/address/0x9678A9b37738cc5c6cF1Df39CA9Fe4590EBe015c" target="_blank" rel="noopener"><span data-i="c3">BMONC-Z1 · Z1 NFT</span><code>0x9678A9b37738cc5c6cF1Df39CA9Fe4590EBe015c</code></a>
-      <a href="https://bscscan.com/address/0x425D23145F19bd5Ef64992bcd1e72c8eA8921C9C" target="_blank" rel="noopener"><span data-i="c4">BMONEC · Energy NFT</span><code>0x425D23145F19bd5Ef64992bcd1e72c8eA8921C9C</code></a>
-      <a href="https://bscscan.com/address/0x58fc72396be369C0E00929C12cD912210d1671Cf" target="_blank" rel="noopener"><span data-i="c5">Runner NFT lock</span><code>0x58fc72396be369C0E00929C12cD912210d1671Cf</code></a>
+      <a href="https://bscscan.com/tx/0xb1597ae8ba9041c794eef88e38bbba5caecd9444dced9997c3aa7cad551465a4" target="_blank" rel="noopener" data-ic="link"><span data-i="c0" data-ic="scroll">Ownership renounced (tx)</span><code>0xb1597ae8…465a4</code></a>
+      <a href="https://bscscan.com/token/0x08ba0619b1e7A582E0BCe5BBE9843322C954C340" target="_blank" rel="noopener" data-ic="link"><span data-i="c1">BMON token</span><code>0x08ba0619b1e7A582E0BCe5BBE9843322C954C340</code></a>
+      <a href="https://bscscan.com/address/0x39F742ba717F6203e081fBC0418FA60F1e245Ea1" target="_blank" rel="noopener" data-ic="link"><span data-i="c2">BMONC · Genesis NFT / Booster</span><code>0x39F742ba717F6203e081fBC0418FA60F1e245Ea1</code></a>
+      <a href="https://bscscan.com/address/0x9678A9b37738cc5c6cF1Df39CA9Fe4590EBe015c" target="_blank" rel="noopener" data-ic="link"><span data-i="c3">BMONC-Z1 · Z1 NFT</span><code>0x9678A9b37738cc5c6cF1Df39CA9Fe4590EBe015c</code></a>
+      <a href="https://bscscan.com/address/0x425D23145F19bd5Ef64992bcd1e72c8eA8921C9C" target="_blank" rel="noopener" data-ic="link"><span data-i="c4">BMONEC · Energy NFT</span><code>0x425D23145F19bd5Ef64992bcd1e72c8eA8921C9C</code></a>
+      <a href="https://bscscan.com/address/0x58fc72396be369C0E00929C12cD912210d1671Cf" target="_blank" rel="noopener" data-ic="link"><span data-i="c5">Runner NFT lock</span><code>0x58fc72396be369C0E00929C12cD912210d1671Cf</code></a>
     </div>
     <div class="btns">
-      <a class="btn primary" href="https://medium.com/binamon/we-thank-everyone-who-has-supported-the-project-and-the-beautiful-community-we-once-knew-to-be-6d61eddce444" target="_blank" rel="noopener" data-i="daB">Read the full statement ↗</a>
-      <a class="btn" href="https://github.com/NicoUniverses/Binamon-source" target="_blank" rel="noopener" data-i="daG">Open-source assets on GitHub ↗</a>
+      <a class="btn primary" href="https://medium.com/binamon/we-thank-everyone-who-has-supported-the-project-and-the-beautiful-community-we-once-knew-to-be-6d61eddce444" target="_blank" rel="noopener" data-i="daB" data-ic="scroll">Read the full statement ↗</a>
+      <a class="btn" href="https://github.com/NicoUniverses/Binamon-source" target="_blank" rel="noopener" data-i="daG" data-ic="code">Open-source assets on GitHub ↗</a>
     </div>
   </div>
 </section>
@@ -406,16 +407,16 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] .eyebrow{letter-spacing:.08em}
     <div class="eyebrow">Blog</div>
     <h2 data-i="blH">The <span>Medium</span> archive</h2>
     <div class="posts">
-      <a class="post" href="https://medium.com/binamon/we-thank-everyone-who-has-supported-the-project-and-the-beautiful-community-we-once-knew-to-be-6d61eddce444" target="_blank" rel="noopener"><small>Jan 2023</small><b data-i="p0">Binamon DAO</b></a>
-      <a class="post" href="https://medium.com/binamon/why-the-pause-2c5a0bdf9e83" target="_blank" rel="noopener"><small>2023</small><b data-i="p1">Why the pause?</b></a>
-      <a class="post" href="https://medium.com/binamon/firewars-bounty-formula-update-1-71d070077e98" target="_blank" rel="noopener"><small>Firewars</small><b data-i="p2">Bounty formula update 1</b></a>
-      <a class="post" href="https://medium.com/binamon/binamon-firewars-how-to-be-ready-for-the-launch-fda5cd635c5e" target="_blank" rel="noopener"><small>Firewars</small><b data-i="p3">How to be ready for the launch</b></a>
-      <a class="post" href="https://medium.com/binamon/binamon-resume-april-march-235e5547cfae" target="_blank" rel="noopener"><small>2022</small><b data-i="p4">Binamon resume</b></a>
-      <a class="post" href="https://medium.com/binamon/the-new-part-of-binamon-comic-724b8e11efc0" target="_blank" rel="noopener"><small>Lore</small><b data-i="p5">The new part of the Binamon comic</b></a>
-      <a class="post" href="https://medium.com/binamon/binamon-business-plan-95df308cfaea" target="_blank" rel="noopener"><small>2022</small><b data-i="p6">Binamon business plan</b></a>
-      <a class="post" href="https://medium.com/binamon/why-should-i-buy-binamon-now-cc3b8a98146" target="_blank" rel="noopener"><small>Jun 2021</small><b data-i="p7">The beginning</b></a>
+      <a class="post" href="https://medium.com/binamon/we-thank-everyone-who-has-supported-the-project-and-the-beautiful-community-we-once-knew-to-be-6d61eddce444" target="_blank" rel="noopener" data-ic="book"><small>Jan 2023</small><b data-i="p0">Binamon DAO</b></a>
+      <a class="post" href="https://medium.com/binamon/why-the-pause-2c5a0bdf9e83" target="_blank" rel="noopener" data-ic="book"><small>2023</small><b data-i="p1">Why the pause?</b></a>
+      <a class="post" href="https://medium.com/binamon/firewars-bounty-formula-update-1-71d070077e98" target="_blank" rel="noopener" data-ic="book"><small>Firewars</small><b data-i="p2">Bounty formula update 1</b></a>
+      <a class="post" href="https://medium.com/binamon/binamon-firewars-how-to-be-ready-for-the-launch-fda5cd635c5e" target="_blank" rel="noopener" data-ic="book"><small>Firewars</small><b data-i="p3">How to be ready for the launch</b></a>
+      <a class="post" href="https://medium.com/binamon/binamon-resume-april-march-235e5547cfae" target="_blank" rel="noopener" data-ic="book"><small>2022</small><b data-i="p4">Binamon resume</b></a>
+      <a class="post" href="https://medium.com/binamon/the-new-part-of-binamon-comic-724b8e11efc0" target="_blank" rel="noopener" data-ic="book"><small>Lore</small><b data-i="p5">The new part of the Binamon comic</b></a>
+      <a class="post" href="https://medium.com/binamon/binamon-business-plan-95df308cfaea" target="_blank" rel="noopener" data-ic="book"><small>2022</small><b data-i="p6">Binamon business plan</b></a>
+      <a class="post" href="https://medium.com/binamon/why-should-i-buy-binamon-now-cc3b8a98146" target="_blank" rel="noopener" data-ic="book"><small>Jun 2021</small><b data-i="p7">The beginning</b></a>
     </div>
-    <div class="btns"><a class="btn" href="https://medium.com/binamon" target="_blank" rel="noopener" data-i="blAll">All posts on Medium ↗</a></div>
+    <div class="btns"><a class="btn" href="https://medium.com/binamon" target="_blank" rel="noopener" data-i="blAll" data-ic="book">All posts on Medium ↗</a></div>
   </div>
 </section>
 
@@ -424,13 +425,13 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] .eyebrow{letter-spacing:.08em}
     <div class="row">
       <div><img src="/img/logo.png" alt="Binamon"><p data-i="ft">Binamon Ltd · 2021–2023. Now a community DAO.<br>Collect ultra-rare digital monsters on blockchain.</p></div>
       <div><h4 data-i="ftC">Community (archive)</h4><ul>
-        <li><a href="https://twitter.com/binamonok" target="_blank" rel="noopener">Twitter / X</a></li>
-        <li><a href="https://www.youtube.com/c/BINAMON" target="_blank" rel="noopener">YouTube</a></li>
-        <li><a href="https://medium.com/binamon" target="_blank" rel="noopener">Medium</a></li>
+        <li><a href="https://twitter.com/binamonok" target="_blank" rel="noopener" data-ic="chat">Twitter / X</a></li>
+        <li><a href="https://www.youtube.com/c/BINAMON" target="_blank" rel="noopener" data-ic="play">YouTube</a></li>
+        <li><a href="https://medium.com/binamon" target="_blank" rel="noopener" data-ic="book">Medium</a></li>
       </ul></div>
       <div><h4 data-i="ftS">Sources</h4><ul>
-        <li><a href="https://github.com/NicoUniverses/Binamon-source" target="_blank" rel="noopener">GitHub · Binamon-source</a></li>
-        <li><a href="https://web.archive.org/web/2022/https://binamon.org/" target="_blank" rel="noopener" data-i="ftW">Original site (Wayback)</a></li>
+        <li><a href="https://github.com/NicoUniverses/Binamon-source" target="_blank" rel="noopener" data-ic="code">GitHub · Binamon-source</a></li>
+        <li><a href="https://web.archive.org/web/2022/https://binamon.org/" target="_blank" rel="noopener" data-i="ftW" data-ic="archive">Original site (Wayback)</a></li>
       </ul></div>
     </div>
     <p class="tm" data-i="tm">This is an archive page. Binamon tokens and NFTs are not offered or sold here, and nothing on this page is financial advice. The Telegram and Discord channels are no longer official.</p>
@@ -455,9 +456,9 @@ lb.addEventListener('click',()=>lb.classList.remove('on'));
 const ES={
 slE:"Caso de estudio · Starloop Studios",slH:"El juego AAA, por <span>Starloop Studios</span>",slP:"Starloop Studios fue contratado para la producción completa de la MOBA de Binamon: desde el documento de diseño y el diseño inicial hasta la programación, el arte 3D y la UI/UX, sobre Unreal Engine 4 con AWS GameLift, incluida la importación de NFT de las colecciones Binamon. Aquí se conserva su caso de estudio, publicado en julio de 2022.",slO:"Ver en Starloop Studios ↗",slB:"Copia de respaldo (PDF) ↓",
 cpE:"La colección",cpH:"Más de <span>500.000</span> Binamons",cpP:"Un adelanto de la colección completa indexada desde BNB Smart Chain: la mejor carta de cada especie en cada elemento, de Genesis, Z1 y Energy, y la mezcla de elementos de cada serie.",cpLoad:"Cargando la colección…",cpAll:"Ver la colección completa →",
-csE:"Genesis · Z1 · Energy",csH:"Mirá cualquier <span>carta</span>",csP:"Ingresá el ID de una carta. Sus estadísticas se leen en vivo desde los contratos originales en BNB Smart Chain y se muestra con el diseño de carta original de 2021 y su arte animado.",csGo:"Ver carta",csRnd:"🎲 Al azar",csFull:"Abrir en el explorador de cartas →",
+csE:"Genesis · Z1 · Energy",csH:"Mirá cualquier <span>carta</span>",csP:"Ingresá el ID de una carta. Sus estadísticas se leen en vivo desde los contratos originales en BNB Smart Chain y se muestra con el diseño de carta original de 2021 y su arte animado.",csGo:"Ver carta",csRnd:"Al azar",csFull:"Abrir en el explorador de cartas →",
 navM:"Colección",cxM:"Ver la colección →",
-navC:"Cartas",toCards:"🃏 Ver la colección completa",cxH:"Explorador de cartas · Genesis, Z1 y Energy",cxP:"Ingresá el ID de cualquier carta y mirá sus estadísticas leídas en vivo desde los contratos originales en BNB Smart Chain, con su arte animado desde IPFS. 209.876 Genesis, 158.931 Z1 y 131.019 Energy.",cxB:"Abrir el explorador →",
+navC:"Cartas",toCards:"Ver la colección completa",cxH:"Explorador de cartas · Genesis, Z1 y Energy",cxP:"Ingresá el ID de cualquier carta y mirá sus estadísticas leídas en vivo desde los contratos originales en BNB Smart Chain, con su arte animado desde IPFS. 209.876 Genesis, 158.931 Z1 y 131.019 Energy.",cxB:"Abrir el explorador →",
 filmCap:"Binamon Firewars — Tráiler oficial <small>“Open Your Mind” · Unreal Engine</small>",
 lGp:"Gameplay ↗",lTr:"Tráiler ↗",lFg:"Primer gameplay ↗",lTe:"Teaser ↗",apkH:"Binamon Runner para Android",
 fc0:"Arena · Alien",fc1:"Unicornio de Luz · NFT",fc2:"Dragón · cinemática",fc3:"Aragons · seis elementos",fc4:"Arena · cañón",fc5:"Unicornio Psíquico · NFT",fc6:"Arena · atardecer",fc7:"Arena · tormenta",fcM:"Merchandising",
@@ -503,9 +504,9 @@ tm:"Esta es una página de archivo. Aquí no se ofrecen ni venden tokens ni NFT 
 const ZH={
 slE:"案例研究 · Starloop Studios",slH:"AAA 游戏，由 <span>Starloop Studios</span> 打造",slP:"Starloop Studios 受聘负责 Binamon MOBA 的全周期制作：从游戏设计文档和早期设计，到程序开发、3D 美术与 UI/UX，基于虚幻引擎 4 和 AWS GameLift，并支持导入 Binamon 系列的 NFT。其于 2022 年 7 月发布的案例研究保存在此。",slO:"在 Starloop Studios 查看 ↗",slB:"备份副本（PDF）↓",
 cpE:"收藏",cpH:"超过 <span>500,000</span> 只 Binamon",cpP:"来自 BNB 智能链索引的完整收藏预览：Genesis、Z1 与 Energy 中每个物种在每种元素下的最佳卡牌，以及各系列的元素分布。",cpLoad:"正在加载收藏…",cpAll:"浏览完整收藏 →",
-csE:"Genesis · Z1 · Energy",csH:"查看任意 <span>卡牌</span>",csP:"输入卡牌 ID。属性实时读取自 BNB 智能链上的原始合约，并以 2021 年原版卡牌设计和动态作品展示。",csGo:"查看卡牌",csRnd:"🎲 随机",csFull:"在卡牌浏览器中打开 →",
+csE:"Genesis · Z1 · Energy",csH:"查看任意 <span>卡牌</span>",csP:"输入卡牌 ID。属性实时读取自 BNB 智能链上的原始合约，并以 2021 年原版卡牌设计和动态作品展示。",csGo:"查看卡牌",csRnd:"随机",csFull:"在卡牌浏览器中打开 →",
 navM:"收藏",cxM:"浏览收藏 →",
-navC:"卡牌",toCards:"🃏 查看完整收藏",cxH:"卡牌浏览器 · Genesis、Z1 与 Energy",cxP:"输入任意卡牌 ID，即可查看实时读取自 BNB 智能链原始合约的属性，以及来自 IPFS 的动态作品。共 209,876 张 Genesis、158,931 张 Z1 和 131,019 张 Energy。",cxB:"打开浏览器 →",
+navC:"卡牌",toCards:"查看完整收藏",cxH:"卡牌浏览器 · Genesis、Z1 与 Energy",cxP:"输入任意卡牌 ID，即可查看实时读取自 BNB 智能链原始合约的属性，以及来自 IPFS 的动态作品。共 209,876 张 Genesis、158,931 张 Z1 和 131,019 张 Energy。",cxB:"打开浏览器 →",
 nav1:"影片",nav2:"历程",nav3:"游戏",nav4:"图库",
 badge:"2021 – 2023 · 现已交由社区 DAO",
 heroP:"2021 年 6 月诞生于 BNB 智能链的数字怪兽元宇宙。三款游戏、五十万只 NFT 生物，以及遍布 Twitter、Discord、Telegram 和 YouTube 的全球社区。游戏已经落幕——这里是它的记忆。",
@@ -586,7 +587,7 @@ async function show(id){
     $('csCard').appendChild(BinamonCard({id,name:x.name,element:x.element,class:x.class,attack:en?null:x.attack,hornpower:x.hornpower,hash:x.hash,contract:COL[col],kind:col,poster:'/img/types/'+x.hash+'.webp'}));
     $('csStats').innerHTML=`<div><span>${T('el')}</span><b>${T(x.element)}</b></div><div><span>${T('cl')}</span><b>${x.class}</b></div>`+
       (en?'':`<div><span>${T('atk')}</span><b>${x.attack}</b></div><div><span>${T('hp')}</span><b>${x.hornpower}</b></div><div><span>${T('pw')}</span><b>${BinamonCard.power(x).toLocaleString()}</b></div>`)+
-      `<div><span>${T('ty')}</span><b>${x.type}</b></div><div class="w"><span>${T('own')}</span><code>${own?`<a href="https://bscscan.com/address/${own}" target="_blank" rel="noopener">${own}</a>`:'—'}</code></div>`;
+      `<div><span>${T('ty')}</span><b>${x.type}</b></div><div class="w"><span>${T('own')}</span><code>${own?`<a href="https://bscscan.com/address/${own}" target="_blank" rel="noopener" data-ic="link">${own}</a>`:'—'}</code></div>`;
     $('csFull').href=`/cards?c=${col}&id=${id}`;
   }catch(e){$('csStats').innerHTML=`<div class="w cs-msg">${T('nf')}</div>`}
 }
